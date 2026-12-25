@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería de métodos - Aula Virtual</title>
+
+    <!-- Rutas relativas a 3 niveles de profundidad (desde pages/asignaturas/ingenieria-de-metodos/) -->
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="../../../assets/css/course.css">
+
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navegación Superior Interna de la Asignatura -->
+    <header class="course-navbar">
+        <div class="course-nav-left">
+            <div class="logo-u">U</div>
+            <nav class="course-nav-links">
+                <a href="#">Accesos directos <i class="fa-solid fa-caret-down"></i></a>
+                <a href="../../../index.html">Mis cursos</a>
+                <a href="#">Bibliotecas <i class="fa-solid fa-caret-down"></i></a>
+                <a href="#">Servicios <i class="fa-solid fa-caret-down"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Encabezado con el Título del Curso -->
+    <section class="course-main-header">
+        <h1 class="course-title-main">Ingeniería de métodos</h1>
+    </section>
+
+    <!-- Botón de Expansión Global -->
+    <div class="expand-all-btn">
+        <button class="btn-expand" onclick="toggleAllAccordions()">Expandir todo</button>
+    </div>
+
+    <!-- Contenedor Principal de Plegables / Acordeones -->
+    <main class="accordion-wrapper">
+
+        <!-- 1. ACORDEÓN GENERAL -->
+        <div class="accordion-block open" id="block-general">
+            <button class="accordion-title-btn" onclick="toggleAccordion('block-general')">
+                <span>General</span>
+                <i class="fa-solid fa-chevron-down accordion-icon"></i>
+            </button>
+            
+            <div class="accordion-body" style="background-color: #ebebeb; padding: 25px; border-radius: 4px;">
+                <h2 class="general-section-title" style="font-size: 1.3rem; font-weight: bold; color: #222222; margin-bottom: 20px;">I. Antes de iniciar</h2>
+                
+                <div class="steps-list" style="display: flex; flex-direction: column; gap: 16px;">
+                    
+                    <div class="step-item" style="display: flex; align-items: center; gap: 12px; font-size: 1rem; color: #333333;">
+                        <span class="step-number" style="background-color: #008a00; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</span>
+                        <div>Conoce el <a href="temario.html" class="step-link" style="color: #5d2b90; font-weight: 600; text-decoration: none;">Contenido de la asignatura</a></div>
+                    </div>
+
+                    <div class="step-item" style="display: flex; align-items: center; gap: 12px; font-size: 1rem; color: #333333;">
+                        <span class="step-number" style="background-color: #008a00; color: #ffffff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</span>
+                        <div>Revisa la <a class="step-link" onclick="showSubSection('introduccion')" style="color: #5d2b90; font-weight: 600; text-decoration: none; cursor: pointer;">Introducción de la asignatura</a></div>
+                    </div>
+
+                </div>
+
+                <!-- Visor Interactivo para Temario e Introducción -->
+                <div id="general-content-display" style="margin-top: 25px; border-top: 1px solid #cccccc; padding-top: 20px;">
+                    
+                    <!-- Subsección Temario -->
+                    <div id="sub-temario">
+                        <h3 style="font-size: 1.2rem; color: #222222; margin-bottom: 12px;"><i class="fa-solid fa-list-check"></i> Temario</h3>
+                        <p style="margin-bottom: 12px;"><strong>Objetivo general de la asignatura:</strong> Diseñar, analizar, seleccionar y aplicar métodos, procedimientos y procesos con el objetivo de proponer mejoras de productividad, minimización de tiempos y costos en los sistemas de producción, así como las metodologías para proponer sistemas de incentivos que deriven en la satisfacción de la organización y los trabajadores.</p>
+                        
+                        <p style="font-weight: bold; color: #5d2b90; margin-bottom: 8px;">Temas y subtemas:</p>
+                        <ol style="margin-left: 20px; line-height: 1.8; color: #333333;">
+                            <li><strong>Introducción a la ingeniería de métodos</strong>
+                                <ul style="margin-left: 20px; list-style-type: disc;">
+                                    <li>1.1 La ingeniería de métodos como parte de la ingeniería industrial y de sistemas</li>
+                                    <li>1.2 Ingeniería de métodos y productividad</li>
+                                    <li>1.3 Condiciones de trabajo</li>
+                                </ul>
+                            </li>
+                            <li><strong>Métodos y diseño de trabajo</strong>
+                                <ul style="margin-left: 20px; list-style-type: disc;">
+                                    <li>2.1 Procedimiento del estudio de trabajo</li>
+                                    <li>2.2 Análisis de procesos</li>
+                                    <li>2.3 Diseño de estaciones de trabajo</li>
+                                </ul>
+                            </li>
+                            <li><strong>Estudio de movimientos</strong></li>
+                            <li><strong>Estudio de tiempos</strong></li>
+                            <li><strong>Sistemas de incentivos</strong></li>
+                        </ol>
+                    </div>
+
+                    <!-- Subsección Introducción -->
+                    <div id="sub-introduccion" style="display: none;">
+                        <h3 style="font-size: 1.2rem; color: #222222; margin-bottom: 12px;"><i class="fa-solid fa-play"></i> Introducción</h3>
+                        <p style="margin-bottom: 12px;">¿Sabías que la implementación de métodos eficientes puede incrementar la productividad hasta un 30% en la industria manufacturera moderna?</p>
+                        <p style="font-style: italic; font-weight: bold; margin-bottom: 12px;">Haz clic para reproducir el video a continuación.</p>
+                        
+                        <div id="drive-intro-player"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ACORDEÓN MODALIDAD DE EXÁMENES -->
+        <div class="accordion-block open" id="block-examenes">
+            <button class="accordion-title-btn" onclick="toggleAccordion('block-examenes')">
+                <span>Modalidad de exámenes</span>
+                <i class="fa-solid fa-chevron-down accordion-icon"></i>
+            </button>
+            <div class="accordion-body" style="background-color: #f2f2f2; padding: 25px;">
+                <h2 style="font-size: 1.3rem; font-weight: bold; color: #222222; margin-bottom: 20px;">II. Contenidos del curso</h2>
+
+                <!-- UNIDAD 1 -->
+                <div class="unit-block" style="margin-bottom: 25px;">
+                    <div class="unit-header-title">
+                        <span>Unidad 1 Introducción a la ingeniería de métodos</span>
+                        <button class="btn-unit-plus" onclick="toggleUnit('unit-1', this)">[+]</button>
+                    </div>
+                    
+                    <div class="weeks-inline-group" id="unit-1-collapsed-weeks" style="margin-top: 10px;">
+                        <a href="semana1.html" class="btn-week-card">Semana 1</a>
+                    </div>
+
+                    <div class="unit-expanded-content" id="unit-1" style="display: none; background-color: #f9f9f9; padding: 25px; border-left: 4px solid #008a00; border-radius: 0 6px 6px 0; margin-top: 15px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">INTRODUCCIÓN</h3>
+                        <p style="font-size: 0.95rem; font-weight: 600; color: #333333; margin-bottom: 8px;">¿De qué manera la ingeniería de métodos ayuda a generar las condiciones adecuadas de trabajo para las personas?</p>
+                        <p style="font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 20px;">La ingeniería de métodos optimiza procesos y condiciones de trabajo mediante la observación y mejora sistemática de actividades laborales, reduciendo el esfuerzo, minimizando riesgos ergonómicos y aumentando la eficiencia; esto disminuye costos de producción y mejora la atención al cliente.</p>
+                        <p style="font-weight: 700; font-style: italic; color: #222222; margin-bottom: 12px; font-size: 0.9rem;">Haz clic para reproducir el video a continuación.</p>
+                        <div id="drive-unit1-video" style="max-width: 750px; margin-bottom: 25px;"></div>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px; margin-top: 25px;">RESULTADOS DE APRENDIZAJE</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li style="margin-bottom: 6px;">Reconocer los conceptos de productividad, condiciones de trabajo, ingeniería de métodos, ingeniería industrial y de sistemas.</li>
+                            <li>Distinguir las aplicaciones de ingeniería de métodos en las condiciones de trabajo y productividad en la industria.</li>
+                        </ul>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">COMPETENCIAS</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li>Identificar el concepto de ingeniería de métodos y su relación con los distintos entornos laborales, a través del estudio de las contribuciones que hace para mejorar las condiciones de trabajo en la industria.</li>
+                        </ul>
+
+                        <div class="weeks-inline-group" style="margin-top: 15px;">
+                            <a href="semana1.html" class="btn-week-card">Semana 1</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDAD 2 -->
+                <div class="unit-block" style="margin-bottom: 25px;">
+                    <div class="unit-header-title">
+                        <span>Unidad 2 Métodos y diseño de trabajo</span>
+                        <button class="btn-unit-plus" onclick="toggleUnit('unit-2', this)">[+]</button>
+                    </div>
+
+                    <div class="weeks-inline-group" id="unit-2-collapsed-weeks" style="margin-top: 10px;">
+                        <a href="semana2.html" class="btn-week-card">Semana 2</a>
+                        <a href="semana3.html" class="btn-week-card">Semana 3</a>
+                    </div>
+
+                    <div class="unit-expanded-content" id="unit-2" style="display: none; background-color: #f9f9f9; padding: 25px; border-left: 4px solid #008a00; border-radius: 0 6px 6px 0; margin-top: 15px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">INTRODUCCIÓN</h3>
+                        <p style="font-size: 0.95rem; font-weight: 600; color: #333333; margin-bottom: 8px;">¿Cómo aumenta la productividad de las personas un correcto diseño del ambiente de trabajo?</p>
+                        <p style="font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 20px;">Un ambiente de trabajo bien diseñado puede aumentar la productividad de las personas al promover la comodidad, la ergonomía y la eficiencia operativa, reduciendo distracciones y facilitando la realización efectiva de tareas y procesos.</p>
+                        <p style="font-weight: 700; font-style: italic; color: #222222; margin-bottom: 12px; font-size: 0.9rem;">Haz clic para reproducir el video a continuación.</p>
+                        <div id="drive-unit2-video" style="max-width: 750px; margin-bottom: 25px;"></div>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px; margin-top: 25px;">RESULTADOS DE APRENDIZAJE</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li style="margin-bottom: 6px;">Plantear las alternativas más eficientes para la acertada selección de actividades de flujo de recorrido y actividades múltiples.</li>
+                            <li>Organizar puestos de trabajo que cumplan con las especificaciones de ergonomía, antropometría y con las normas ISO y de la STPS.</li>
+                        </ul>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">COMPETENCIAS</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li>Aplicar el estudio de métodos y los diversos tipos de diagramas en un análisis de procesos, para identificar las características de cada procedimiento y de esta manera lograr diseñar puestos de trabajo eficientes y productivos, apegados a la ergonomía y la antropometría.</li>
+                        </ul>
+
+                        <div class="weeks-inline-group" style="margin-top: 15px;">
+                            <a href="semana2.html" class="btn-week-card">Semana 2</a>
+                            <a href="semana3.html" class="btn-week-card">Semana 3</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDAD 3 -->
+                <div class="unit-block" style="margin-bottom: 25px;">
+                    <div class="unit-header-title">
+                        <span>Unidad 3 Estudio de movimientos</span>
+                        <button class="btn-unit-plus" onclick="toggleUnit('unit-3', this)">[+]</button>
+                    </div>
+
+                    <div class="weeks-inline-group" id="unit-3-collapsed-weeks" style="margin-top: 10px;">
+                        <a href="semana4.html" class="btn-week-card dark">Semana 4</a>
+                    </div>
+
+                    <div class="unit-expanded-content" id="unit-3" style="display: none; background-color: #f9f9f9; padding: 25px; border-left: 4px solid #008a00; border-radius: 0 6px 6px 0; margin-top: 15px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">INTRODUCCIÓN</h3>
+                        <p style="font-size: 0.95rem; font-weight: 600; color: #333333; margin-bottom: 8px;">¿Cómo se garantiza la integridad de los empleados a través de los estudios de biomecánica y micromovimientos?</p>
+                        <p style="font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 20px;">Los principios del estudio de la economía de movimientos, permiten conocer los movimientos y el tiempo necesarios para realizar una tarea, así como construir plantillas de soporte, elementos de fijación, diagramas de elaboración, descomposición de tareas y otras técnicas; para eliminar o reducir los movimientos ineficientes para facilitar y acelerar los eficientes.</p>
+                        <p style="font-weight: 700; font-style: italic; color: #222222; margin-bottom: 12px; font-size: 0.9rem;">Haz clic para reproducir el video a continuación.</p>
+                        <div id="drive-unit3-video" style="max-width: 750px; margin-bottom: 25px;"></div>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px; margin-top: 25px;">RESULTADOS DE APRENDIZAJE</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li style="margin-bottom: 6px;">Definir el concepto de biomecánica y los tipos de movimientos de los miembros del cuerpo, los principios de la ergonomía, así como los métodos sobre el estudio de micromovimientos y cronometraje.</li>
+                            <li>Identificar el tipo de movimientos que se realizan de manera cotidiana en la industria y los distintos métodos utilizados para contabilizar dichos movimientos.</li>
+                        </ul>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">COMPETENCIAS</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li>Aplicar las diferentes técnicas utilizadas para el registro de un estudio de movimientos en el trabajo, reconociendo los elementos fundamentales de cada una de ellas, con la finalidad de seleccionar la más apegada a la biomecánica y al estudio de micromovimientos.</li>
+                        </ul>
+
+                        <div class="weeks-inline-group" style="margin-top: 15px;">
+                            <a href="semana4.html" class="btn-week-card dark">Semana 4</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDAD 4 -->
+                <div class="unit-block" style="margin-bottom: 25px;">
+                    <div class="unit-header-title">
+                        <span>Unidad 4 Estudio de tiempos</span>
+                        <button class="btn-unit-plus" onclick="toggleUnit('unit-4', this)">[+]</button>
+                    </div>
+
+                    <div class="weeks-inline-group" id="unit-4-collapsed-weeks" style="margin-top: 10px;">
+                        <a href="semana5.html" class="btn-week-card dark">Semana 5</a>
+                        <a href="semana6.html" class="btn-week-card dark">Semana 6</a>
+                    </div>
+
+                    <div class="unit-expanded-content" id="unit-4" style="display: none; background-color: #f9f9f9; padding: 25px; border-left: 4px solid #008a00; border-radius: 0 6px 6px 0; margin-top: 15px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">INTRODUCCIÓN</h3>
+                        <p style="font-size: 0.95rem; font-weight: 600; color: #333333; margin-bottom: 8px;">¿De qué manera se asegura que las actividades desarrolladas por una persona en su ámbito laboral cumplen con los tiempos establecidos por la empresa?</p>
+                        <p style="font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 20px;">Los estudios antropométricos de las clases pasadas tienen la finalidad de disminuir el tiempo y los movimientos innecesarios en las tareas productivas, con lo cual se generará una ventaja competitiva, para lo cual es necesario medir el trabajo y el tiempo de empleo.</p>
+                        <p style="font-weight: 700; font-style: italic; color: #222222; margin-bottom: 12px; font-size: 0.9rem;">Haz clic para reproducir el video a continuación.</p>
+                        <div id="drive-unit4-video" style="max-width: 750px; margin-bottom: 25px;"></div>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px; margin-top: 25px;">RESULTADOS DE APRENDIZAJE</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li style="margin-bottom: 6px;">Distinguir los procedimientos básicos para la medición de actividades en las áreas de trabajo.</li>
+                            <li style="margin-bottom: 6px;">Describir los conceptos de tolerancia, tiempo estándar y curva de aprendizaje utilizados en el cálculo del tiempo estándar.</li>
+                            <li>Calcular el tiempo estándar de alguna de las operaciones que integran las actividades que llevan a cabo los operadores de un proceso de producción.</li>
+                        </ul>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">COMPETENCIAS</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li>Instrumentar las metodologías utilizadas en la medición del trabajo, identificando el tiempo que invierte un trabajador calificado para realizar una tarea, con el fin de calcular y establecer tiempos estándar en cada operación que permita optimizar los procesos en la industria.</li>
+                        </ul>
+
+                        <div class="weeks-inline-group" style="margin-top: 15px;">
+                            <a href="semana5.html" class="btn-week-card dark">Semana 5</a>
+                            <a href="semana6.html" class="btn-week-card dark">Semana 6</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDAD 5 -->
+                <div class="unit-block" style="margin-bottom: 25px;">
+                    <div class="unit-header-title">
+                        <span>Unidad 5 Sistemas de incentivos</span>
+                        <button class="btn-unit-plus" onclick="toggleUnit('unit-5', this)">[+]</button>
+                    </div>
+
+                    <div class="weeks-inline-group" id="unit-5-collapsed-weeks" style="margin-top: 10px;">
+                        <a href="semana7.html" class="btn-week-card blue">Semana 7</a>
+                    </div>
+
+                    <div class="unit-expanded-content" id="unit-5" style="display: none; background-color: #f9f9f9; padding: 25px; border-left: 4px solid #008a00; border-radius: 0 6px 6px 0; margin-top: 15px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">INTRODUCCIÓN</h3>
+                        <p style="font-size: 0.95rem; font-weight: 600; color: #333333; margin-bottom: 8px;">¿Cómo se le puede demostrar a un empleado la importancia de su trabajo dentro de la organización?</p>
+                        <p style="font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 20px;">Existen metodologías fundamentales para estructurar un plan de primas y remuneraciones, con el propósito de alcanzar las metas productivas asignadas a cada persona o grupo. La eficacia de un sistema de incentivos se percibe en el grado de satisfacción que tanto empresa como trabajadores tengan como resultado de su aplicación.</p>
+                        <p style="font-weight: 700; font-style: italic; color: #222222; margin-bottom: 12px; font-size: 0.9rem;">Haz clic para reproducir el video a continuación.</p>
+                        <div id="drive-unit5-video" style="max-width: 750px; margin-bottom: 25px;"></div>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px; margin-top: 25px;">RESULTADOS DE APRENDIZAJE</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li style="margin-bottom: 6px;">Explicar los conceptos básicos para la estructuración de un sistema de remuneración e incentivos en las organizaciones.</li>
+                            <li>Distinguir los métodos de salarios directos e incentivos individuales y de grupo.</li>
+                        </ul>
+
+                        <h3 style="font-size: 1.1rem; font-weight: 800; color: #222222; text-transform: uppercase; margin-bottom: 12px;">COMPETENCIAS</h3>
+                        <ul style="padding-left: 20px; list-style-type: disc; font-size: 0.95rem; color: #444444; line-height: 1.6; margin-bottom: 25px;">
+                            <li>Identificar las diferentes técnicas para la implementación de un sistema de incentivos mediante el empleo de métodos grupales o individuales, con la finalidad de estructurar un plan de primas y remuneraciones acorde a la industria.</li>
+                        </ul>
+
+                        <div class="weeks-inline-group" style="margin-top: 15px;">
+                            <a href="semana7.html" class="btn-week-card blue">Semana 7</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 3. ACORDEÓN PARA TERMINAR -->
+        <div class="accordion-block" id="block-terminar">
+            <button class="accordion-title-btn" onclick="toggleAccordion('block-terminar')">
+                <span>Para terminar</span>
+                <i class="fa-solid fa-chevron-right accordion-icon"></i>
+            </button>
+            <div class="accordion-body" style="background-color: #ffffff;">
+                <p>Conclusiones del curso y evaluación final de la asignatura.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts Relativos -->
+    <script src="../../../assets/js/drive-player.js"></script>
+    <script src="../../../assets/js/course.js"></script>
+
+</body>
+</html>

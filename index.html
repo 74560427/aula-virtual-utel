@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Virtual</title>
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <div class="logo-u">U</div>
+        </div>
+        <nav class="navbar" aria-label="Navegación principal">
+            <button type="button" class="nav-btn active" onclick="loadView('asignaturas', this)">
+                <i class="fa-solid fa-book-bookmark"></i> Asignaturas
+            </button>
+            <button type="button" class="nav-btn" onclick="loadView('openclass', this)">
+                <i class="fa-solid fa-video"></i> Mis Open Class
+            </button>
+            <button type="button" class="nav-btn" onclick="loadView('cursos', this)">
+                <i class="fa-solid fa-graduation-cap"></i> Cursos Opcionales
+            </button>
+            <button type="button" class="nav-btn" onclick="loadView('extras', this)">
+                <i class="fa-solid fa-circle-plus"></i> Extras académicos
+            </button>
+        </nav>
+    </header>
+
+    <main id="content-area" class="dashboard-container" data-pending-views-sync="true">
+        <!-- Se rellena desde views/asignaturas.html, openclass.html, cursos.html y extras.html -->
+    </main>
+
+    <script src="assets/js/drive-player.js"></script>
+    <script src="assets/js/asignaturas-data.js"></script>
+    <script src="assets/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* ==========================================
+   AULA VIRTUAL - ESTILOS DE VISTA DE SEMANA
+   ========================================== */
+
+.week-banner-header {
+    background: linear-gradient(135deg, #008a00 0%, #005500 100%);
+    color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.week-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.class-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.class-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #008a00;
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+.class-text {
+    font-size: 1rem;
+    color: #444444;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.class-instruction {
+    font-weight: 700;
+    font-style: italic;
+    color: #222222;
+    margin: 20px 0 10px 0;
+}
+
+.resources-container {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.resources-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 20px;
+}
+
+.resource-group {
+    margin-bottom: 25px;
+}
+
+.resource-group-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #008a00;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.resource-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resource-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #333333;
+}
+
+.resource-list li::before {
+    content: "•";
+    color: #008a00;
+    font-weight: bold;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.resource-link {
+    color: #5d2b90;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.resource-link:hover {
+    text-decoration: underline;
+}
+
+.podcast-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.podcast-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.podcast-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    object-fit: cover;
+    background-color: #008a00;
+}
+
+.podcast-info h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #777777;
+    margin-bottom: 4px;
+}
+
+.podcast-info h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.audio-player-container {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.audio-player-container audio {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.podcast-disclaimer {
+    font-size: 0.78rem;
+    color: #888888;
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.4;
+}

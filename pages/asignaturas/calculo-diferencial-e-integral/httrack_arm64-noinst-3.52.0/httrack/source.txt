@@ -1,0 +1,15 @@
+WinHTTrack Website Copier is free software under the GNU GPL, version 3 or
+later. See license.txt for the terms.
+
+The complete corresponding source for this exact build:
+
+  Windows interface  https://github.com/xroche/httrack-windows/tree/925264809eb024b965dcb14288ec2fdc35d6234a
+  Engine             https://github.com/xroche/httrack/tree/b929549d32f4d20ceba1b342d5c1bab9770260c0
+  coucal (in engine) https://github.com/xroche/coucal/tree/eb387f74d6bd752323438b3c47294be6b0f8f00a
+
+Downloadable archives of those revisions. coucal has to be taken separately:
+it is a submodule, so the engine archive carries an empty src/coucal.
+
+  https://github.com/xroche/httrack-windows/archive/925264809eb024b965dcb14288ec2fdc35d6234a.tar.gz
+  https://github.com/xroche/httrack/archive/b929549d32f4d20ceba1b342d5c1bab9770260c0.tar.gz
+  https://github.com/xroche/coucal/archive/eb387f74d6bd752323438b3c47294be6b0f8f00a.tar.gz

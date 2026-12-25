@@ -1,0 +1,50 @@
+/* ==========================================
+   AULA VIRTUAL - ESTILOS GLOBALES
+   ========================================== */
+
+:root {
+    --primary-green: #5cb85c;
+    --primary-green-dark: #4cae4c;
+    --primary-green-btn: #008a00;
+    --primary-green-btn-hover: #006600;
+    
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --bg-light: #f4f6f8;
+    --card-bg: #ffffff;
+    --border-color: #e5e5e5;
+    
+    --font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}

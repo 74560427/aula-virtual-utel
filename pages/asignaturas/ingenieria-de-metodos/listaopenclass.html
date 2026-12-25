@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería de Métodos - Open Class</title>
+    
+    <!-- CSS Relativos -->
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 30px; }
+        .main-container { max-width: 1200px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Header y Regreso -->
+    <div style="margin-bottom: 25px;">
+        <a href="../../../index.html" style="color: #008a00; text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 15px;">
+            <i class="fa-solid fa-arrow-left"></i> Volver a Mis Open Class
+        </a>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1 style="font-size: 1.8rem; color: #008a00; font-weight: 700; margin-bottom: 5px;">Ingeniería de métodos</h1>
+                <p style="font-size: 0.95rem; color: #666; margin: 0;">Grabaciones disponibles para esta asignatura</p>
+            </div>
+
+            <!-- Filtros -->
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <label for="filter-order-select" style="font-size: 0.85rem; font-weight: 600; color: #444;">Ordenar / Filtrar por:</label>
+                
+                <select id="filter-order-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; outline: none; cursor: pointer; background-color: #fff;">
+                    <option value="recientes">Más recientes primero</option>
+                    <option value="antiguos">Más antiguos primero</option>
+                    <option value="maestro">Profesor / Maestro</option>
+                </select>
+
+                <select id="filter-teacher-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; outline: none; cursor: pointer; background-color: #fff; display: none;">
+                    <option value="todos">Todos los profesores</option>
+                    <option value="Prof. Edgar Edin Guzman Sanchez">Prof. Edgar Edin Guzman Sanchez</option>
+                    <option value="Prof. Cesar Gerardo Martinez Gallegos">Prof. Cesar Gerardo Martinez Gallegos</option>
+                    <option value="Prof. Sergio Arturo Ramos Alvarez">Prof. Sergio Arturo Ramos Alvarez</option>
+                    <option value="Prof. Luis Alfredo Peralta Contreras">Prof. Luis Alfredo Peralta Contreras</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Sesiones Grabadas -->
+    <div class="openclass-list" id="openclass-container" style="display: flex; flex-direction: column; gap: 15px;">
+        
+        <!-- u) Sesión 6: Unidad IV- Estudio de tiempos (Segunda Parte) -->
+        <article class="card session-card" data-date="2026-10-06" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sesión 6: Unidad IV- Estudio de tiempos (Segunda Parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 06 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-u.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- t) Taller de recuperación académica - Semana 5 (Clase 1) -->
+        <article class="card session-card" data-date="2026-10-03" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de recuperación académica - Semana 5 (Clase 1)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 03 de octubre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-t.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- s) Unidad 4 Estudio de tiempos (1er. Parte) -->
+        <article class="card session-card" data-date="2026-10-02" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Unidad 4 Estudio de tiempos (1er. Parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 02 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-s.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- r) Estudio de tiempos - 1 -->
+        <article class="card session-card" data-date="2026-10-01" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Estudio de tiempos - 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 01 de octubre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-r.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- q) Sesión 5: Unidad IV- Estudio de tiempos (Primera Parte) -->
+        <article class="card session-card" data-date="2026-09-29" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sesión 5: Unidad IV- Estudio de tiempos (Primera Parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 29 de septiembre 10:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-q.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- p) Taller de Mentes Curiosas - Semana 4 -->
+        <article class="card session-card" data-date="2026-09-25" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de Mentes Curiosas - Semana 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 25 de septiembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-p.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- o) Unidad 3 Estudio de movimientos -->
+        <article class="card session-card" data-date="2026-09-25" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Unidad 3 Estudio de movimientos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 25 de septiembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-o.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- n) Estudio de movimientos -->
+        <article class="card session-card" data-date="2026-09-24" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Estudio de movimientos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 24 de septiembre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-n.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- m) Sesión 4: Unidad 3 Estudio de movimientos -->
+        <article class="card session-card" data-date="2026-09-22" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sesión 4: Unidad 3 Estudio de movimientos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 22 de septiembre 10:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-m.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- l) Taller de Apoyo Académico - Semana 3 -->
+        <article class="card session-card" data-date="2026-09-20" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de Apoyo Académico - Semana 3</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 20 de septiembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-l.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- k) -->
+        <article class="card session-card" data-date="2026-09-18" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Unidad 2 Métodos y diseño de trabajo (2da. Parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 18 de septiembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-k.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- j) -->
+        <article class="card session-card" data-date="2026-09-17" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sesión 3: Unidad II - Métodos y diseño de trabajo ( segunda parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 17 de septiembre 10:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-j.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- i) -->
+        <article class="card session-card" data-date="2026-09-17" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Métodos y diseño de trabajo 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 17 de septiembre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-i.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- h) -->
+        <article class="card session-card" data-date="2026-09-12" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Unidad 2 Métodos y diseño de trabajo (1er. Parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 12 de septiembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-h.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- g) -->
+        <article class="card session-card" data-date="2026-09-11" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de Mentes Curiosas - Semana 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 11 de septiembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-g.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- f) -->
+        <article class="card session-card" data-date="2026-09-10" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Métodos y diseño de trabajo</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 10 de septiembre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-f.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- e) -->
+        <article class="card session-card" data-date="2026-09-08" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sesión 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 08 de septiembre 10:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-e.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- d) -->
+        <article class="card session-card" data-date="2026-09-05" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de Apoyo Académico - Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 05 de septiembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-d.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- c) -->
+        <article class="card session-card" data-date="2026-09-05" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: BIENVENIDA A TU CURSO</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 05 de septiembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-c.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- b) -->
+        <article class="card session-card" data-date="2026-09-03" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Introducción a la Ingeniería de métodos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 03 de septiembre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-b.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- a) -->
+        <article class="card session-card" data-date="2026-09-01" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sesión 1: Unidad I- Introducción a la ingenieria de Métodos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 01 de septiembre 10:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-a.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+        <!-- cc) Taller de Recuperación Académica - Semana 7 (Clase 1) -->
+        <article class="card session-card" data-date="2026-10-17" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de Recuperación Académica - Semana 7 (Clase 1)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 17 de octubre 9:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-cc.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- bb) Open class de recuperación Semana 3 y 4 -->
+        <article class="card session-card" data-date="2026-10-16" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Open class de recuperación Semana 3 y 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 16 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-bb.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- aa) Sistemas de incentivos -->
+        <article class="card session-card" data-date="2026-10-15" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de incentivos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 15 de octubre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-aa.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- z) Open class de recuperación Semana 1 y 2. -->
+        <article class="card session-card" data-date="2026-10-13" data-teacher="Prof. Cesar Gerardo Martinez Gallegos" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Open class de recuperación Semana 1 y 2.</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 13 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Cesar Gerardo Martinez Gallegos</strong></div>
+                </div>
+                <a href="openclass-player-z.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- x) Taller de Recuperación Académica - Semana 6 (Clase 1) -->
+        <article class="card session-card" data-date="2026-10-11" data-teacher="Prof. Luis Alfredo Peralta Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de Recuperación Académica - Semana 6 (Clase 1)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 11 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Luis Alfredo Peralta Contreras</strong></div>
+                </div>
+                <a href="openclass-player-x.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- w) Unidad 4 Estudio de tiempos (2da. Parte) -->
+        <article class="card session-card" data-date="2026-10-09" data-teacher="Prof. Edgar Edin Guzman Sanchez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Unidad 4 Estudio de tiempos (2da. Parte)</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 09 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Edgar Edin Guzman Sanchez</strong></div>
+                </div>
+                <a href="openclass-player-w.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- v) Estudio de tiempos - 2 -->
+        <article class="card session-card" data-date="2026-10-08" data-teacher="Prof. Sergio Arturo Ramos Alvarez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Ingeniería de métodos</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Estudio de tiempos - 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 08 de octubre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Sergio Arturo Ramos Alvarez</strong></div>
+                </div>
+                <a href="openclass-player-v.html" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+    </div>
+
+</div>
+
+<!-- Script de Filtrado Nativo -->
+<script>
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'filter-order-select') {
+            var val = e.target.value;
+            var teacherSelect = document.getElementById('filter-teacher-select');
+            var container = document.getElementById('openclass-container');
+            if (!container) return;
+            var cards = Array.from(container.getElementsByClassName('session-card'));
+
+            if (val === 'maestro') {
+                if (teacherSelect) {
+                    teacherSelect.style.display = 'inline-block';
+                    filterCardsByTeacher(teacherSelect.value, cards);
+                }
+            } else {
+                if (teacherSelect) teacherSelect.style.display = 'none';
+                cards.forEach(function(c) { c.style.display = 'flex'; });
+
+                cards.sort(function(a, b) {
+                    var dA = new Date(a.getAttribute('data-date'));
+                    var dB = new Date(b.getAttribute('data-date'));
+                    return val === 'recientes' ? dB - dA : dA - dB;
+                });
+
+                cards.forEach(function(c) { container.appendChild(c); });
+            }
+        }
+
+        if (e.target && e.target.id === 'filter-teacher-select') {
+            var container = document.getElementById('openclass-container');
+            if (!container) return;
+            var cards = Array.from(container.getElementsByClassName('session-card'));
+            filterCardsByTeacher(e.target.value, cards);
+        }
+    });
+
+    function filterCardsByTeacher(teacherName, cards) {
+        cards.forEach(function(c) {
+            var t = c.getAttribute('data-teacher');
+            if (teacherName === 'todos' || t === teacherName) {
+                c.style.display = 'flex';
+            } else {
+                c.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

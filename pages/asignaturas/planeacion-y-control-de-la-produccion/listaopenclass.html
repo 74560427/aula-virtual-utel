@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeación y control de la producción - Open Class</title>
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 30px; }
+        .main-container { max-width: 1200px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div style="margin-bottom: 25px;">
+        <a href="../../../index.html" style="color: #008a00; text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 15px;">
+            <i class="fa-solid fa-arrow-left"></i> Volver a Mis Open Class
+        </a>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1 style="font-size: 1.8rem; color: #008a00; font-weight: 700; margin-bottom: 5px;">Planeación y control de la producción</h1>
+                <p style="font-size: 0.95rem; color: #666; margin: 0;">Grabaciones disponibles para esta asignatura</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <label for="filter-order-select" style="font-size: 0.85rem; font-weight: 600; color: #444;">Ordenar / Filtrar por:</label>
+                <select id="filter-order-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; outline: none; cursor: pointer; background-color: #fff;">
+                    <option value="recientes">Más recientes primero</option>
+                    <option value="antiguos">Más antiguos primero</option>
+                    <option value="maestro">Profesor / Maestro</option>
+                </select>
+                <select id="filter-teacher-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; outline: none; cursor: pointer; background-color: #fff; display: none;">
+                    <option value="todos">Todos los profesores</option>
+                    <option value="Prof. Lilia Adriana Castelan Islas">Prof. Lilia Adriana Castelan Islas</option>
+                    <option value="Prof. Salvador Juarez Lopez">Prof. Salvador Juarez Lopez</option>
+                    <option value="Prof. Rachel Rojo Perez">Prof. Rachel Rojo Perez</option>
+                    <option value="Prof. Silvia Gonzalez Gutierrez">Prof. Silvia Gonzalez Gutierrez</option>
+                    <option value="Prof. Jessica Jazmin Irizar Ramirez">Prof. Jessica Jazmin Irizar Ramirez</option>
+                    <option value="Prof. Julio Gomez Giron">Prof. Julio Gomez Giron</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="openclass-list" id="openclass-container" style="display: flex; flex-direction: column; gap: 15px;">
+
+        <!-- #42 -->
+        <article class="card session-card" data-date="2026-12-13" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Open class de recuperación Semana 3 y 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 13 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=42" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #41 -->
+        <article class="card session-card" data-date="2026-12-10" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - RECUPERACION SEMANA 3 Y 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 10 de diciembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=41" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #40 -->
+        <article class="card session-card" data-date="2026-12-07" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Taller de recuperación académica - Semana 7</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 07 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=40" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #39 -->
+        <article class="card session-card" data-date="2026-12-07" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Taller de recuperación académica - Semana 7</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 07 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=39" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #38 -->
+        <article class="card session-card" data-date="2026-12-07" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - TOC - Recuperación semana 3 y 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 07 de diciembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=38" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #37 -->
+        <article class="card session-card" data-date="2026-12-06" data-teacher="Prof. Jessica Jazmin Irizar Ramirez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Kanban y Gemba Kaisen 2da parte</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 06 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Jessica Jazmin Irizar Ramirez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=37" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #36 -->
+        <article class="card session-card" data-date="2026-12-06" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 06 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=36" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #35 -->
+        <article class="card session-card" data-date="2026-12-05" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 5</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 05 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=35" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #33 -->
+        <article class="card session-card" data-date="2026-12-03" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - 5S</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 03 de diciembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=33" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #32 -->
+        <article class="card session-card" data-date="2026-12-01" data-teacher="Prof. Rachel Rojo Perez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 01 de diciembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rachel Rojo Perez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=32" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #31 -->
+        <article class="card session-card" data-date="2026-12-01" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Kaizen 5s</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 01 de diciembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=31" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #30 -->
+        <article class="card session-card" data-date="2026-11-30" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Taller de recuperacion academica - Semana 6</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 30 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=30" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #29 -->
+        <article class="card session-card" data-date="2026-11-29" data-teacher="Prof. Jessica Jazmin Irizar Ramirez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Kanban y Gemba Kaisen 1era parte - Semana 5</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 29 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Jessica Jazmin Irizar Ramirez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=29" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #28 -->
+        <article class="card session-card" data-date="2026-11-28" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 28 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=28" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #27 -->
+        <article class="card session-card" data-date="2026-11-26" data-teacher="Prof. Rachel Rojo Perez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 5</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 26 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rachel Rojo Perez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=27" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #26b -->
+        <article class="card session-card" data-date="2026-11-26" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistema de producción Kanban</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 26 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=26b" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #26 -->
+        <article class="card session-card" data-date="2026-11-24" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Kanban</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 24 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=26" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #25 -->
+        <article class="card session-card" data-date="2026-11-23" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de recuperación académica - Semana 5</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 23 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=25" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #24 -->
+        <article class="card session-card" data-date="2026-11-22" data-teacher="Prof. Jessica Jazmin Irizar Ramirez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de Calidad 2da Parte - Semana 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 22 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Jessica Jazmin Irizar Ramirez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=24" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #23 -->
+        <article class="card session-card" data-date="2026-11-19" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de calidad II</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 19 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=23" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+        <!-- #22 -->
+        <article class="card session-card" data-date="2026-11-17" data-teacher="Prof. Rachel Rojo Perez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de calidad</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 17 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rachel Rojo Perez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=22" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #21 -->
+        <article class="card session-card" data-date="2026-11-17" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Seis Sigma</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 17 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=21" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #20 -->
+        <article class="card session-card" data-date="2026-11-16" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller Mentes curiosas - Semana 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 16 de noviembre 9:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=20" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #19 -->
+        <article class="card session-card" data-date="2026-11-15" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Unidad 2 - Sistemas de calidad Parte 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 15 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=19" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #18 -->
+        <article class="card session-card" data-date="2026-11-15" data-teacher="Prof. Jessica Jazmin Irizar Ramirez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de Calidad 1ra Parte - Semana 3</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 15 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Jessica Jazmin Irizar Ramirez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=18" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #17 -->
+        <article class="card session-card" data-date="2026-11-14" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 14 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=17" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #16 -->
+        <article class="card session-card" data-date="2026-11-12" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de Calidad I</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 12 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=16" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #15 -->
+        <article class="card session-card" data-date="2026-11-10" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: ISO9000</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 10 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=15" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #14 -->
+        <article class="card session-card" data-date="2026-11-09" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de apoyo académico - Semana 3</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 09 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=14" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #13 -->
+        <article class="card session-card" data-date="2026-11-09" data-teacher="Prof. Rachel Rojo Perez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Sistemas de Calidad 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 09 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rachel Rojo Perez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=13" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #12 -->
+        <article class="card session-card" data-date="2026-11-08" data-teacher="Prof. Jessica Jazmin Irizar Ramirez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Tecnologia de la Produccion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 08 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Jessica Jazmin Irizar Ramirez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=12" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #11 -->
+        <article class="card session-card" data-date="2026-11-05" data-teacher="Prof. Rachel Rojo Perez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Tecnología de la producción II</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 05 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rachel Rojo Perez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=11" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #9 -->
+        <article class="card session-card" data-date="2026-11-05" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Tecnología de producción II</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 05 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=9" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #8 -->
+        <article class="card session-card" data-date="2026-11-04" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller Mentes curiosas - Semana 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 04 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=8" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #7 -->
+        <article class="card session-card" data-date="2026-11-03" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Diseño de Procesos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 03 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=7" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #6 -->
+        <article class="card session-card" data-date="2026-11-01" data-teacher="Prof. Julio Gomez Giron" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 01 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Julio Gomez Giron</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=6" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #5 -->
+        <article class="card session-card" data-date="2026-11-01" data-teacher="Prof. Jessica Jazmin Irizar Ramirez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Tecnología de la Producción 1ra parte - Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Domingo 01 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Jessica Jazmin Irizar Ramirez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=5" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #4 -->
+        <article class="card session-card" data-date="2026-10-29" data-teacher="Prof. Silvia Gonzalez Gutierrez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Bienvendo a tu curso</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 29 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Silvia Gonzalez Gutierrez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=4" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #3 -->
+        <article class="card session-card" data-date="2026-10-28" data-teacher="Prof. Rachel Rojo Perez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Tecnología de la producción</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 28 de octubre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rachel Rojo Perez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=3" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #2 -->
+        <article class="card session-card" data-date="2026-10-27" data-teacher="Prof. Salvador Juarez Lopez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de apoyo académico - Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 27 de octubre 9:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Salvador Juarez Lopez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=2" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #1 -->
+        <article class="card session-card" data-date="2026-10-27" data-teacher="Prof. Lilia Adriana Castelan Islas" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Planeación y control de la producción</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Tecnología de producción</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 27 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Lilia Adriana Castelan Islas</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=1" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'filter-order-select') {
+            var val = e.target.value;
+            var teacherSelect = document.getElementById('filter-teacher-select');
+            var container = document.getElementById('openclass-container');
+            if (!container) return;
+            var cards = Array.from(container.getElementsByClassName('session-card'));
+
+            if (val === 'maestro') {
+                if (teacherSelect) {
+                    teacherSelect.style.display = 'inline-block';
+                    filterCardsByTeacher(teacherSelect.value, cards);
+                }
+            } else {
+                if (teacherSelect) teacherSelect.style.display = 'none';
+                cards.forEach(function(c) { c.style.display = 'flex'; });
+
+                cards.sort(function(a, b) {
+                    var dA = new Date(a.getAttribute('data-date'));
+                    var dB = new Date(b.getAttribute('data-date'));
+                    return val === 'recientes' ? dB - dA : dA - dB;
+                });
+
+                cards.forEach(function(c) { container.appendChild(c); });
+            }
+        }
+
+        if (e.target && e.target.id === 'filter-teacher-select') {
+            var container = document.getElementById('openclass-container');
+            if (!container) return;
+            var cards = Array.from(container.getElementsByClassName('session-card'));
+            filterCardsByTeacher(e.target.value, cards);
+        }
+    });
+
+    function filterCardsByTeacher(teacherName, cards) {
+        cards.forEach(function(c) {
+            var t = c.getAttribute('data-teacher');
+            c.style.display = (teacherName === 'todos' || t === teacherName) ? 'flex' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>

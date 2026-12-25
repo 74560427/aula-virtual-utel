@@ -1,0 +1,33 @@
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof window.dataDynamicMenuCA !== 'undefined') {
+    let menuURL = `${window.dataDynamicMenuCA.menuURL}`;
+    let menuText = `${window.dataDynamicMenuCA.menuText}`;
+
+    if (menuURL && menuText) {
+      addItemToDropdown(
+        'Servicios',
+        menuText,
+        menuURL
+      );
+    }
+  }
+});
+
+const addItemToDropdown = (dropdownName, itemText, itemURL) => {
+  const toggles = document.querySelectorAll('#moremenu-topbar .dropdown-toggle.nav-link');
+  for (const toggle of toggles) {
+    if (toggle.textContent.trim() === dropdownName) {
+      const dropdownMenu = toggle.closest('.dropdown.nav-item')?.querySelector('.dropdown-menu');
+      if (dropdownMenu) {
+        const newItem = document.createElement('a');
+        newItem.className = 'dropdown-item';
+        newItem.setAttribute('role', 'menuitem');
+        newItem.href = itemURL;
+        newItem.target = '_self';
+        newItem.textContent = itemText;
+        dropdownMenu.appendChild(newItem);
+      }
+      break;
+    }
+  }
+};

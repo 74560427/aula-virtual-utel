@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor Open Class - Cálculo diferencial e integral</title>
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; color: #222; }
+        .player-shell { max-width: 1320px; margin: 0 auto; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+        .back-link { color: #008a00; text-decoration: none; font-weight: 700; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px; }
+        .nav-buttons { display: flex; gap: 10px; }
+        .nav-btn { background: #fff; border: 1px solid #d0d7de; color: #222; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .nav-btn:hover:not(.disabled) { border-color: #008a00; color: #008a00; }
+        .nav-btn.disabled { opacity: 0.45; pointer-events: none; }
+        .header-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px 24px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+        .layout-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 18px; align-items: start; }
+        .panel { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+        .video-box { position: relative; width: 100%; padding-top: 56.25%; background: #111; }
+        .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .panel-footer { padding: 12px 16px; border-top: 1px solid #ececec; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.88rem; }
+        .chat-header { padding: 14px 16px; border-bottom: 1px solid #e5e5e5; font-weight: 700; color: #008a00; display: flex; justify-content: space-between; align-items: center; }
+        .chat-frame { width: 100%; height: 540px; border: 0; display: block; background: #fff; }
+        .empty-state { padding: 32px 20px; text-align: center; color: #555; font-size: 0.92rem; }
+        .action-link { color: #008a00; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .action-link:hover { text-decoration: underline; }
+        @media (max-width: 980px) { .layout-grid { grid-template-columns: 1fr; } .chat-frame { height: 420px; } }
+    </style>
+</head>
+<body>
+
+<div class="player-shell">
+    <div class="top-bar">
+        <a href="listaopenclass.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Volver a la lista de clases
+        </a>
+        <div class="nav-buttons">
+            <a id="prev-class-btn" href="#" class="nav-btn disabled"><i class="fa-solid fa-chevron-left"></i> Clase anterior</a>
+            <a id="next-class-btn" href="#" class="nav-btn disabled">Clase siguiente <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+    </div>
+
+    <div class="header-card">
+        <div>
+            <h1 id="class-title" style="margin: 0 0 6px; font-size: 1.45rem; color: #008a00;">Cargando clase...</h1>
+            <p id="class-meta" style="margin: 0; color: #555; font-size: 0.92rem;"></p>
+        </div>
+        <div id="class-teacher" style="font-weight: 700; color: #222;"></div>
+    </div>
+
+    <div class="layout-grid">
+        <section class="panel">
+            <div class="video-box" id="video-wrapper"></div>
+            <div class="panel-footer" id="video-footer"></div>
+        </section>
+
+        <aside class="panel">
+            <div class="chat-header">
+                <span><i class="fa-regular fa-comments"></i> Chat de la sesión</span>
+                <span id="chat-badge" style="font-size: 0.78rem; color: #666; font-weight: 600;"></span>
+            </div>
+            <div id="chat-wrapper"></div>
+            <div class="panel-footer" id="chat-footer"></div>
+        </aside>
+    </div>
+</div>
+
+<script>
+    const CLASES = {
+        51: { tema: "Limites y continuidad", fecha: "Lunes 26 de octubre 5:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "14_rCb1dV5rVkSa5iOpZzIYdHgXGqk3Be", chatId: "1I_SgiqI12NP1oKSbxDPbiAsyORvOt2Zy" },
+        50: { tema: "Limites", fecha: "Lunes 26 de octubre 6:00 PM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "1L1_--lQsdBXiPlHS8CnFb4sChtX0u0xe", chatId: "1zmdBF1sJ9jKGCxQpPWxkq6e-CDLt_kks" },
+        49: { tema: "Bienvenido a tu curso", fecha: "Lunes 26 de octubre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1U-LvJBcZojZD0nUn1xqzD8KEw0WDbjO6", chatId: "1iuEkL1Uvxlul7sHDV1SiXCriLlcfjFvv" },
+        48: { tema: "Bienvenido a tu curso", fecha: "Martes 27 de octubre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "1fBQtnvK6Fkhm2hjO1JY79DDPWRPmn252", chatId: "1J4cN59gvQAb3i5E3-3G2xIb5jp6Lsg1-" },
+        47: { tema: "Semana 1", fecha: "Miércoles 28 de octubre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "1nrtv15zjod1BD58tOtYHfjiqokx6HWot", chatId: "1nKylDptrrLTOpTVILgCK576Yv0LYMCQE" },
+        46: { tema: "Bienvenidos - Semana 1", fecha: "Jueves 29 de octubre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1KuMYagrvZG8sPHm90XIGtAG9W0dXWrK5", chatId: "1Pw4n7WG8-fKbCFg-uH8Fsopn51rLjg1k" },
+        45: { tema: "Taller de apoyo academico - Semana 1", fecha: "Jueves 29 de octubre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "137xAjmKYbxGzy1L6W2je64UOwkGI-J6l", chatId: "1wxTk3tJHh3mIm55skt5d3aeMa9PE1tqy" },
+        44: { tema: "Semana 2 - Derivadas", fecha: "Lunes 02 de noviembre 6:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "1aOLORC8iGTQT_uD2zWNgxrbxhztn-_wR", chatId: "1rHS4qkimFdPrM1ViltHTTq2FIOvE4cdR" },
+        43: { tema: "Derivadas 1", fecha: "Martes 03 de noviembre 9:00 AM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "12e7f61nFG_uoc3JLRm88KbMqe5P9NPpL", chatId: "1LTgIl_wRFqehRk-REMNEKizRC7pazOSI" },
+        42: { tema: "DERIVADAS I", fecha: "Martes 03 de noviembre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1Pe3ZQV1UzkW07TlpjND4_WmhstPxVGo_", chatId: "1R4PpoUNQNqKRAGiv_9jb7-V4VL3RuUlh" },
+        41: { tema: "Semana 2 - Derivadas 1ra parte", fecha: "Martes 03 de noviembre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "1NrlQBwJt-r3Vf42Gu1Y0uN832HLu2XFx", chatId: "1vntoqICZdgJf4J5qTBb6_XI8RZU7HRWi" },
+        40: { tema: "Semana 2 - Derivadas parte 1", fecha: "Miércoles 04 de noviembre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "10oOUeXu-Afh6KdKhFrjDlgXA7OeTsZqo", chatId: "1Zdl585z7ZaltpjmAn7oGTJtk11h0sIg1" },
+        39: { tema: "Derivadas", fecha: "Jueves 05 de noviembre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1rauyJeRWIChJh2XsOkDPWDVRqURGeYug", chatId: "1_EF_3IBahzWnt2_V9_MDWLmRea6_4nTi" },
+        38: { tema: "Taller Mentes curiosas - Semana 2", fecha: "Jueves 05 de noviembre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "135SBLNDGZYJSJIqukOulceCnP4UDpKF-", chatId: "12mFB7JkuPw5Y5OOxItBhB8xa2C6fcCUf" },
+        37: { tema: "Derivadas II", fecha: "Lunes 09 de noviembre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1cXtS1StQVZSJnrr2iVpqOlYiiZV1F4Pc", chatId: "1Y9YVS9GbdiDmort7YHN4pMfZNhn3h-mf" },
+        36: { tema: "Semana 3 - Derivadas parte 2", fecha: "Lunes 09 de noviembre 6:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "1ib7C1Us01wjFc8XxciFSPVvhVdR3Nhq8", chatId: "13gPdvAksRkBug0qBBQTIjdxaqXYTJehi" },
+        35: { tema: "Semana 3 - Derivadas 2da parte", fecha: "Martes 10 de noviembre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "1-ceuVDMNKjDpfM6eT7DcJC3uIEFyYmoA", chatId: "1dRNH77mv4jgp2f4jsP2kQAgIFwHeHUrw" },
+        34: { tema: "Derivadas 2", fecha: "Miércoles 11 de noviembre 9:00 AM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "1a8m7MlYMv72wVWLrobkAmar7zMfR5Jdm", chatId: "1OYMtcGVFOWFOLAZWOJpdm8fmEPm6JWSW" },
+        33: { tema: "Semana 3 - Derivadas parte 2", fecha: "Miércoles 11 de noviembre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "14iBFwoXXaZ4iaMUe5owTUVV0iEN73aoy", chatId: "14qy6CZ3LyTl1vY3hAOCQ1cZG0DS2l8xz" },
+        32: { tema: "Derivadas 2", fecha: "Jueves 12 de noviembre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1UgGs9ZgPG_sK66TXRMrYfG-N50CIMa3d", chatId: "1LA5IxOOfPgBiyAet9ZinLtIImtCK8Qld" },
+        31: { tema: "Taller de apoyo academico - Semana 3", fecha: "Sábado 14 de noviembre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "1lvj3AVXttzCmeM6UMR7NA6R0g3kIuJ6L", chatId: "1VHFnXmRvzQ_QCwTyoRaE2HjcxSjU6hQp" },
+        30: { tema: "Semana 4 - Maximos minimos y optimizacion", fecha: "Lunes 16 de noviembre 6:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "1zU3Ihieo5YOfvCQVvAIk-Xf19Qke0IjG", chatId: "1J2bxjgAZ-Tu75CfUWX2dD1O3ixJj5wf7" },
+        29: { tema: "Maximos y Minimos y problemas de optimizacion", fecha: "Lunes 16 de noviembre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1Y_ZEVifpdDrfzeHBJgvUVl5oTfZxwoiD", chatId: "1Kojn2Jh2qZgGebdn1fh0g3d8r7oKnFaj" },
+        28: { tema: "Semana 4 - Maximos minimos y problemas de optimizacion", fecha: "Martes 17 de noviembre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "1rkMKmuSAChvD2BDOV8gKaHCs4iCHDsmJ", chatId: "1uA-_tDYUCbHpdZ5uI-SJE2H-EJ3zEFFv" },
+        27: { tema: "Maximos y minimos Problemas de optimizacion", fecha: "Miércoles 18 de noviembre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1Bp6y66lGeBBlQR75xm1N8B5K3wlWyHpG", chatId: "1XebiGTp7gq1b-__Rj3M2cJ_I_GNfOmX5" },
+        26: { tema: "Semana 4 - Maximos minimos y problemas de optimizacion", fecha: "Miércoles 18 de noviembre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "19rD6XBQ9iYmICmTnVoS1ibm69ycFy6QH", chatId: "1d1PC_WBKBHC_Sw4VyhezhLTppMXKunk3" },
+        25: { tema: "Maximos y minimos", fecha: "Jueves 19 de noviembre 9:00 AM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "1T6ku6NWg1ZDe5dboMctRKw6K8PDMlEUS", chatId: null },
+        24: { tema: "Taller Mentes curiosas - Semana 4", fecha: "Jueves 19 de noviembre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "1Ui15hhPODmQi4bcbpYd9Bgra5re6CHW3", chatId: "1iDi4bPeRsNsay4WWi92RpYlbwWUMNyfG" },
+        23: { tema: "La Integral", fecha: "Lunes 23 de noviembre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1cZWrLSy39w1Dy4rD4CfqgzCJ28nc4N0h", chatId: "100alTkP5TX1so-QJIbRxtkzvvEyC7XIL" },
+        22: { tema: "Semana 5 - La integral", fecha: "Lunes 23 de noviembre 6:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "1yW7_eAL3RmjY17S3Zfzfs5S07iQznyO-", chatId: "1oPwRsmqSTKHSGvIMBt-F-xVw7_Wre6cm" },
+        21: { tema: "Semana 5 - La integral", fecha: "Martes 24 de noviembre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "14qRQkTeP5D1cRjtpXoS2dG_moBKCBanR", chatId: null },
+        20: { tema: "Semana 5 - La integral", fecha: "Miércoles 25 de noviembre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "15XQVMmcDFTVgHNsYspcqy2HrDHzT5J14", chatId: "1ciAk_BwS3hjzFVmKiKXQuE7SQuETQFLj" },
+        19: { tema: "La Integral", fecha: "Jueves 26 de noviembre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1tRup1VF2s8Q1p0X1VvhHh7ZwiJkRgSQp", chatId: "1LRTyKwpoERoIczb2kRXDzjhj7reZB6Zs" },
+        18: { tema: "Taller de recuperacion academica - Semana 5 - Clase 1", fecha: "Jueves 26 de noviembre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "18YjZbrN_i29SovpgySUOROWPk2kOaz74", chatId: "1yGBxRJzPP9LAO3DioQ6KpYxP3Tmrsd5-" },
+        17: { tema: "La integral", fecha: "Viernes 27 de noviembre 9:00 AM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "1fqdtrqaFKE5UMswvk4Z_6JjqYGU63lyt", chatId: "1PO0lfJ108AcGqbOTGp8cKbWqQID0HuCc" },
+        16: { tema: "Semana 6 - Metodos de integracion", fecha: "Lunes 30 de noviembre 6:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "1INN-5uSdLBlK7jLG4ojSWP9RJ_JYowDN", chatId: "1YSlzRHGjL3fPPa_XFQdyQQpEKj2P_-QO" },
+        15: { tema: "Semana 6 - Metodos de Integracion", fecha: "Lunes 30 de noviembre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1pMBjOkzu05y3-BrU5oe5xOPXM6Oxt-Y0", chatId: "1QKlQpzscwYZ5esl8XGtBoDBpWGYbKndH" },
+        14: { tema: "Semana 6 - Semana 6 - Metodos de integracion 1ra parte", fecha: "Martes 01 de diciembre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "1cBeVVu-umvq8SOv9RmWVzzOozi8BkiVC", chatId: "1QK0wmvsTZxafFWXb23HOKl_95z5oGX7X" },
+        13: { tema: "Semana 6 - Semana 6 - Metodos de integracion parte 1", fecha: "Miércoles 02 de diciembre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "1zR_zscfSMyiXz7alLqBMl8eCqmqrk5He", chatId: "1A6Wamhl5HMeVffC_ItmeqXezTCT8vYsf" },
+        12: { tema: "Semana 6 - Metodos de integracion", fecha: "Jueves 03 de diciembre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1IdWOFWI8YmRQgUdM3piMkMdkE30_e4o-", chatId: "1IS4TNK5esvs53rdZqW007YB0HcF5aE4b" },
+        11: { tema: "Semana 6 - Taller de recuperacion academica - Semana 6 - Clase 1", fecha: "Jueves 03 de diciembre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "1hi6nrbHUee1Nv3S6NN9CLTK7lzxaADrw", chatId: "1nE0EJUVZ-PjxqmACFoUa7ya2JAdDQJv8" },
+        10: { tema: "Semana 6 - Metodos de integracion", fecha: "Viernes 04 de diciembre 9:00 AM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "1QpGWdiTVVa8Dot5flOeNAHLLPQsexCub", chatId: "1xH8CAz0DX2uEogaUsFneXnS01s2Y5Vi6" },
+        8:  { tema: "Semana 7 - Recuperacion semana 5 y 6", fecha: "Martes 08 de diciembre 6:00 PM", profesor: "Prof. Shurabe Cora Lilia Guido Aguilar", videoId: "1SlEUN7sP3YAOTmBB34-NZhySxMAYw0lH", chatId: "1l9--ATEuUsoJhmXej_6hnjcbb-ZcY1rR" },
+        7:  { tema: "Semana 7 - Recuperacion semana 3 y 4", fecha: "Martes 08 de diciembre 8:00 PM", profesor: "Prof. Rafael Castillo Martinez", videoId: "1SAmTCb7QSUjutQWR6smpHx_3VLL2Ty-K", chatId: null },
+        5:  { tema: "Semana 7", fecha: "Miércoles 09 de diciembre 6:00 PM", profesor: "Prof. Erika Enedina Martinez Montejo", videoId: "1Ob5SpHp5T7vXChgq_VThPSg5tsQeZX9O", chatId: null },
+        4:  { tema: "Semana 7 - Open class de recuperacion Semanas 3 y 4", fecha: "Miércoles 09 de diciembre 7:00 PM", profesor: "Prof. Arturo Enrique Gil Garcia", videoId: "1zMC0gG7y0T4sRYPd26T-cdtHN4TcMUNY", chatId: null },
+        3:  { tema: "Semana 7 - Taller de recuperacion academica - Semana 7 - Clase 1", fecha: "Jueves 10 de diciembre 7:00 PM", profesor: "Prof. Carlos Omar De La Rosa Delfin", videoId: "1OvDch9lDHWuF97qx1k0b20lKaZNHxo1t", chatId: "1tNPn88PinPLwZaTyME8-ocCorvqygNch" },
+        2:  { tema: "Semana 7", fecha: "Viernes 11 de diciembre 8:00 AM", profesor: "Prof. Blanca Elia Torres Ceja", videoId: "1v9s1pk_MkVtgBnx-bmZTd8O0ATkz_etA", chatId: "171cEmN1-9fqjDthTKAXE5Tg0Dncn4ydF" },
+        1:  { tema: "Semana 7 - Recuperacion 3", fecha: "Viernes 11 de diciembre 9:00 AM", profesor: "Prof. Eduardo Vazquez Contreras", videoId: "1JGDFCx8_uz_q9Wo7ttU1i4X6GfmNXOe_", chatId: null }
+    };
+
+    const ordenIds = Object.keys(CLASES).map(Number).sort((a, b) => b - a);
+    const params = new URLSearchParams(window.location.search);
+    const idNum = Number(params.get("clase"));
+    const clase = CLASES[idNum];
+
+    const titleEl = document.getElementById("class-title");
+    const metaEl = document.getElementById("class-meta");
+    const teacherEl = document.getElementById("class-teacher");
+    const videoWrapper = document.getElementById("video-wrapper");
+    const videoFooter = document.getElementById("video-footer");
+    const chatWrapper = document.getElementById("chat-wrapper");
+    const chatFooter = document.getElementById("chat-footer");
+    const chatBadge = document.getElementById("chat-badge");
+    const prevBtn = document.getElementById("prev-class-btn");
+    const nextBtn = document.getElementById("next-class-btn");
+
+    const drivePreview = (fileId) => `https://drive.google.com/file/d/${fileId}/preview`;
+    const driveView = (fileId) => `https://drive.google.com/file/d/${fileId}/view?usp=drivesdk`;
+
+    if (!clase) {
+        titleEl.textContent = "Clase no encontrada";
+        metaEl.textContent = params.get("clase")
+            ? `No existe grabación para ?clase=${params.get("clase")}`
+            : "Falta el parámetro ?clase= en la URL";
+        videoWrapper.innerHTML = `<div class="empty-state" style="color:#eee;">Selecciona una clase válida desde la lista.</div>`;
+        chatWrapper.innerHTML = `<div class="empty-state">Sin chat disponible.</div>`;
+    } else {
+        document.title = `Clase #${idNum} - ${clase.tema}`;
+        titleEl.textContent = `Clase #${idNum}: ${clase.tema}`;
+        metaEl.textContent = `Cálculo diferencial e integral · ${clase.fecha}`;
+        teacherEl.textContent = clase.profesor;
+
+        videoWrapper.innerHTML = `<iframe src="${drivePreview(clase.videoId)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        videoFooter.innerHTML = `
+            <span>ID de video: <code>${clase.videoId}</code></span>
+            <a class="action-link" href="${driveView(clase.videoId)}" target="_blank" rel="noopener">
+                <i class="fa-solid fa-up-right-from-square"></i> Abrir video en Drive
+            </a>
+        `;
+
+        if (clase.chatId) {
+            chatBadge.textContent = "Archivo .txt";
+            chatWrapper.innerHTML = `<iframe class="chat-frame" src="${drivePreview(clase.chatId)}"></iframe>`;
+            chatFooter.innerHTML = `
+                <span>ID de chat: <code>${clase.chatId}</code></span>
+                <a class="action-link" href="${driveView(clase.chatId)}" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-download"></i> Abrir / descargar chat
+                </a>
+            `;
+        } else {
+            chatBadge.textContent = "No disponible";
+            chatWrapper.innerHTML = `<div class="empty-state"><i class="fa-regular fa-comment-dots" style="font-size:1.5rem;display:block;margin-bottom:8px;"></i>Esta clase no tiene archivo de chat en el XML.</div>`;
+            chatFooter.innerHTML = `<span>Sin chat asociado</span>`;
+        }
+
+        const idx = ordenIds.indexOf(idNum);
+        if (idx > 0) {
+            prevBtn.href = `openclass-player.html?clase=${ordenIds[idx - 1]}`;
+            prevBtn.classList.remove("disabled");
+        }
+        if (idx < ordenIds.length - 1) {
+            nextBtn.href = `openclass-player.html?clase=${ordenIds[idx + 1]}`;
+            nextBtn.classList.remove("disabled");
+        }
+    }
+</script>
+
+</body>
+</html>
+```[cite: 8, 9, 10]

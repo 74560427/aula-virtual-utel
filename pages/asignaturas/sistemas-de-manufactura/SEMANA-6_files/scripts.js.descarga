@@ -1,0 +1,16 @@
+// JavaScript Document
+
+$(document).ready(function () {
+	$('.contenido .nav-tabs > li').click(function (e) {
+		e.preventDefault();
+		const tab_ = $(this).attr('href');
+		$(tab_).slideDown();
+
+		if ($(this).hasClass('active')) {
+			console.log('Active!')
+		} else {
+      $('.contenido .nav-tabs > li').removeClass('active');
+      $(this).addClass('active');
+		}
+	})
+})

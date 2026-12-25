@@ -1,0 +1,243 @@
+/* ==========================================
+   AULA VIRTUAL - ESTILOS DE PÁGINA DE ASIGNATURA
+   ========================================== */
+
+.course-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.course-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.course-nav-links {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #555555;
+}
+
+.course-nav-links a {
+    color: #333333;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.course-main-header {
+    max-width: 1100px;
+    margin: 20px auto 10px auto;
+    padding: 0 20px;
+}
+
+.course-title-main {
+    font-size: 2rem;
+    color: #222222;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.expand-all-btn {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 1100px;
+    margin: 0 auto 10px auto;
+    padding: 0 20px;
+}
+
+.btn-expand {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #333333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-expand:hover {
+    background-color: #f0f0f0;
+}
+
+.accordion-wrapper {
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    padding: 0 20px;
+}
+
+.accordion-block {
+    background-color: #f2f2f2;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+}
+
+.accordion-title-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: #f2f2f2;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333333;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+
+.accordion-title-btn:hover {
+    background: #e6e6e6;
+}
+
+.accordion-body {
+    display: none;
+    background-color: #ffffff;
+    padding: 25px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.accordion-block.open .accordion-body {
+    display: block;
+}
+
+.general-section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 20px;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 1rem;
+    color: #333333;
+}
+
+.step-number {
+    background-color: #008a00;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.step-link {
+    color: #5d2b90;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.step-link:hover {
+    text-decoration: underline;
+}
+
+.unit-block {
+    margin-bottom: 25px;
+}
+
+.unit-header-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #444444;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.btn-unit-plus {
+    background: none;
+    border: none;
+    color: #008a00;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unit-expanded-content {
+    display: none;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-left: 4px solid #008a00;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 15px;
+}
+
+.unit-expanded-content.active {
+    display: block;
+}
+
+.unit-subtitle {
+    font-weight: bold;
+    color: #222222;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.weeks-inline-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-week-card {
+    background-color: #008a00;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s ease;
+}
+
+.btn-week-card:hover {
+    background-color: #006600;
+}
+
+.btn-week-card.dark {
+    background-color: #333333;
+}
+
+.btn-week-card.dark:hover {
+    background-color: #111111;
+}
+
+.btn-week-card.blue {
+    background-color: #2b7bb9;
+}
+
+.btn-week-card.blue:hover {
+    background-color: #1a5b8c;
+}

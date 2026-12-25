@@ -1,0 +1,687 @@
+/**
+ * BotAcademiA — Embeddable Widget  v2.4
+ *
+ * Usage mínimo (el widget lee materia_id, Matricula e id_aula del DOM):
+ *   <script async src="https://your-domain.com/widget.js"
+ *           data-api-key="BxTerWJ7">
+ *   </script>
+ *
+ * Los valores se resuelven con esta prioridad (mayor → menor):
+ *   1. Atributo data-* en el <script>   (data-materia-id, data-api-key, etc.)
+ *   2. Atributo plano en el <script>    (materia_id, api_key, Matricula, id_aula)
+ *   3. Elemento del DOM con el id correspondiente  (#materia_id, #Matricula, #id_aula)
+ *
+ * Atributos soportados en el <script> tag (ambos formatos son equivalentes):
+ *   data-api-key    / api_key      → clave de API (obligatoria)
+ *   data-materia-id / materia_id   → override de materia (opcional si existe #materia_id en el DOM)
+ *   data-matricula  / Matricula    → override de matrícula (opcional si existe #Matricula en el DOM)
+ *   data-aula-id    / id_aula      → override de aula (opcional si existe #id_aula en el DOM)
+ *
+ * Features:
+ *   - Shadow DOM (no CSS bleed)
+ *   - Floating launcher button (bottom-right or bottom-left)
+ *   - Compact panel (380 × 560 default) with toolbar: bot name + expand + close
+ *   - One-click expand to a larger reading-friendly size (680 × 740)
+ *   - Smooth CSS transitions for open/close and expand/contract
+ */
+(function () {
+  'use strict';
+
+  /* ─── 1. Configuration from <script> tag + DOM fallback ───────────────── */
+  var scriptEl = document.currentScript;
+  if (!scriptEl) {
+    console.warn('[BotAcademIA Widget] document.currentScript is null.');
+    return;
+  }
+
+  /* Helper: read a DOM input/select/textarea by id */
+  function domVal(id) {
+    var el = document.getElementById(id);
+    return el ? (el.value || '') : '';
+  }
+
+  /* Priority: data-* attribute  >  plain attribute  >  DOM element value */
+  var materiaId = scriptEl.getAttribute('data-materia-id') || scriptEl.getAttribute('materia_id') || domVal('materia_id');
+  if (!materiaId) {
+    console.warn('[BotAcademIA Widget] No se encontró materia_id. ' +
+      'Añade data-materia-id (o materia_id) al <script> o un elemento con id="materia_id" en el DOM.');
+    return;
+  }
+
+  var apiKey    = scriptEl.getAttribute('data-api-key')   || scriptEl.getAttribute('api_key')   || domVal('api_key')   || '';
+  var matricula = scriptEl.getAttribute('data-matricula') || scriptEl.getAttribute('Matricula') || domVal('Matricula') || '';
+  var aulaId    = scriptEl.getAttribute('data-aula-id')   || scriptEl.getAttribute('id_aula')   || domVal('id_aula')   || '';
+  var pageUrl   = window.location.href;
+
+  var baseUrl = (function () {
+    try { return new URL(scriptEl.src).origin; }
+    catch (_) { return window.location.origin; }
+  })();
+
+  /* Normalize aula_id: Moodle may pass the full subdomain prefix, e.g. "aula101" → "101" */
+  if (aulaId) aulaId = aulaId.trim().replace(/^[^\d]*/, '');
+
+  var DEFAULT_CONFIG = {
+    enabled: true,
+    color: '#6366f1',
+    bot_name: 'Asesor Académico',
+    welcome_message: '¡Hola! Soy tu Asesor Académico Virtual de {materia_name}. ¿Qué tema quieres estudiar hoy?',
+    position: 'bottom-right',
+    width: 380,
+    height: 560,
+  };
+
+  /* Expanded dimensions (capped to viewport) */
+  function expandedDims() {
+    return {
+      w: Math.min(680, Math.round(window.innerWidth  * 0.92)),
+      h: Math.min(740, Math.round(window.innerHeight * 0.88)),
+    };
+  }
+
+  /* ─── 2. Resolve curso_id numérico → slug, luego fetch config y mount ─── */
+  function resolveMateria() {
+    if (!/^\d+$/.test(materiaId.trim())) {
+      /* No es numérico → widget deshabilitado (gris) */
+      mountDisabled();
+      return Promise.resolve(false);
+    }
+    var resolveUrl = baseUrl + '/api/v1/widget/resolve/' + materiaId.trim();
+    if (aulaId) resolveUrl += '?aula_id=' + encodeURIComponent(aulaId.trim());
+    return fetch(resolveUrl)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.materia_id) {
+          console.warn('[BotAcademIA Widget] No se encontró materia para curso_id=' + materiaId);
+          mountDisabled();
+          return false;
+        }
+        materiaId = data.materia_id; // actualiza closure var para mount()
+        return true;
+      })
+      .catch(function () { mountDisabled(); return false; });
+  }
+
+  resolveMateria().then(function (ok) {
+    if (!ok) return;
+    fetch(baseUrl + '/api/v1/widget/' + encodeURIComponent(materiaId) + '/config')
+      .then(function (r) { return r.ok ? r.json() : DEFAULT_CONFIG; })
+      .catch(function () { return DEFAULT_CONFIG; })
+      .then(function (cfg) {
+        if (!cfg.enabled) { mountDisabled(); return; }
+        mount(Object.assign({}, DEFAULT_CONFIG, cfg));
+      });
+  });
+
+  /* ─── mountDisabled: FAB gris, no abre chat ───────────────────────────── */
+  function mountDisabled() {
+    var host = document.createElement('div');
+    host.id  = 'botacademia-widget-disabled';
+    document.body.appendChild(host);
+    var shadow = host.attachShadow({ mode: 'open' });
+    var btn = document.createElement('button');
+    btn.style.cssText = (
+      'position:fixed;bottom:24px;right:24px;z-index:2147483647;' +
+      'width:56px;height:56px;border-radius:50%;border:none;cursor:not-allowed;' +
+      'background:#6b7280;display:flex;align-items:center;justify-content:center;' +
+      'box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:.55;'
+    );
+    btn.title = 'Chat no disponible para esta materia';
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    shadow.appendChild(btn);
+  }
+
+  /* ─── 3. Mount widget ──────────────────────────────────────────────────── */
+  function mount(cfg) {
+    var isRight  = cfg.position !== 'bottom-left';
+    var BTN_SIZE = 64;
+    var ZINDEX   = '2147483647';
+
+    /* Responsive panel dimensions — never bleeds off-screen */
+    function panelDims() {
+      var sm = window.innerWidth < 480;
+      var hMargin = sm ? 16 : 56; // total horizontal clearance for panel
+      return {
+        w: Math.min(cfg.width,  Math.max(280, window.innerWidth  - hMargin)),
+        h: Math.min(cfg.height, Math.max(360, window.innerHeight - BTN_SIZE - 48)),
+      };
+    }
+
+    /* Update host horizontal position — tighter margin on small screens */
+    function updateHostPosition() {
+      var margin = window.innerWidth < 480 ? '8px' : '24px';
+      if (isRight) { host.style.right = margin; host.style.left  = 'auto'; }
+      else          { host.style.left  = margin; host.style.right = 'auto'; }
+    }
+
+    /* Host element */
+    var host = document.createElement('div');
+    host.id  = 'botacademia-widget-host';
+    Object.assign(host.style, {
+      position:   'fixed',
+      bottom:     '24px',
+      right:      isRight ? '24px' : 'auto',
+      left:       isRight ? 'auto' : '24px',
+      zIndex:     ZINDEX,
+      fontFamily: 'system-ui, sans-serif',
+    });
+    document.body.appendChild(host);
+    updateHostPosition(); // apply responsive margin immediately
+
+    var shadow = host.attachShadow({ mode: 'open' });
+
+    /* ── Styles ──────────────────────────────────────────────────────────── */
+    var styleEl = document.createElement('style');
+    styleEl.textContent = '\
+:host { all: initial; font-family: system-ui, sans-serif; }\
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\
+\
+@keyframes wg-pulse {\
+  0%, 100% { transform: scale(1);    box-shadow: 0 4px 20px rgba(0,0,0,.35); }\
+  50%       { transform: scale(1.12); box-shadow: 0 8px 32px rgba(0,0,0,.55); }\
+}\
+.wg-btn {\
+  width:' + BTN_SIZE + 'px; height:' + BTN_SIZE + 'px;\
+  border-radius: 50%; border: none; cursor: pointer;\
+  background: ' + cfg.color + ';\
+  display: flex; align-items: center; justify-content: center;\
+  box-shadow: 0 4px 20px rgba(0,0,0,.35);\
+  transition: transform .15s, box-shadow .15s;\
+  animation: wg-pulse 2.2s ease-in-out infinite;\
+}\
+.wg-btn.wg-btn--open,\
+.wg-btn:hover { animation: none; }\
+.wg-btn:hover { transform: scale(1.08); box-shadow: 0 6px 26px rgba(0,0,0,.45); }\
+.wg-btn { overflow: hidden; }\
+.wg-btn svg { pointer-events: none; }\
+.wg-btn img { width:100%; height:100%; object-fit:cover; pointer-events:none; display:block; }\
+\
+.wg-panel {\
+  position: absolute;\
+  bottom: ' + (BTN_SIZE + 10) + 'px;\
+  ' + (isRight ? 'right' : 'left') + ': 0;\
+  display: flex;\
+  flex-direction: column;\
+  border-radius: 16px;\
+  overflow: hidden;\
+  box-shadow: 0 12px 48px rgba(0,0,0,.45);\
+  width: ' + cfg.width + 'px;\
+  height: ' + cfg.height + 'px;\
+  max-width: calc(100vw - 8px);\
+  max-height: calc(100vh - 90px);\
+  transition: width .25s cubic-bezier(.4,0,.2,1),\
+              height .25s cubic-bezier(.4,0,.2,1),\
+              opacity .2s,\
+              transform .2s;\
+}\
+.wg-panel.hidden {\
+  opacity: 0; pointer-events: none;\
+  transform: translateY(12px) scale(.96);\
+}\
+\
+/* Hover tooltip */\
+.wg-tooltip {\
+  position: absolute;\
+  bottom: ' + (BTN_SIZE + 12) + 'px;\
+  ' + (isRight ? 'right' : 'left') + ': 0;\
+  background: #fff;\
+  color: #1a1a2e;\
+  font-size: 12px; font-weight: 500;\
+  white-space: nowrap;\
+  padding: 6px 14px;\
+  border-radius: 999px;\
+  box-shadow: 0 4px 18px rgba(0,0,0,.18);\
+  pointer-events: none;\
+  opacity: 0;\
+  transform: translateY(6px);\
+  transition: opacity .18s, transform .18s;\
+}\
+.wg-tooltip.wg-show {\
+  opacity: 1;\
+  transform: translateY(0);\
+}\
+.wg-tooltip::after {\
+  content: \"\";\
+  position: absolute;\
+  bottom: -4px;\
+  ' + (isRight ? 'right' : 'left') + ': ' + (BTN_SIZE/2 - 4) + 'px;\
+  width: 8px; height: 8px;\
+  background: #fff;\
+  transform: rotate(45deg);\
+  box-shadow: 2px 2px 4px rgba(0,0,0,.08);\
+}\
+\
+/* Toolbar */\
+.wg-toolbar {\
+  display: flex;\
+  align-items: center;\
+  gap: 6px;\
+  padding: 0 10px;\
+  height: 44px;\
+  background: ' + cfg.color + ';\
+  flex-shrink: 0;\
+  user-select: none;\
+}\
+.wg-toolbar-dot {\
+  width: 7px; height: 7px;\
+  border-radius: 50%;\
+  background: rgba(255,255,255,.45);\
+  flex-shrink: 0;\
+}\
+.wg-avatar {\
+  width: 26px; height: 26px;\
+  border-radius: 50%;\
+  background: rgba(255,255,255,.25);\
+  color: #fff;\
+  font-size: 12px; font-weight: 700;\
+  display: flex; align-items: center; justify-content: center;\
+  flex-shrink: 0;\
+  overflow: hidden;\
+  letter-spacing: 0;\
+}\
+.wg-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }\
+.wg-toolbar-name {\
+  flex: 1;\
+  font-size: 13px;\
+  font-weight: 600;\
+  color: #fff;\
+  white-space: nowrap;\
+  overflow: hidden;\
+  text-overflow: ellipsis;\
+  letter-spacing: .01em;\
+}\
+.wg-icon-btn {\
+  width: 28px; height: 28px;\
+  border: none; cursor: pointer;\
+  background: transparent;\
+  display: flex; align-items: center; justify-content: center;\
+  color: #fff;\
+  border-radius: 6px;\
+  transition: background .15s, opacity .15s;\
+  opacity: .75;\
+  flex-shrink: 0;\
+}\
+.wg-icon-btn:hover { opacity: 1; background: rgba(255,255,255,.18); }\
+.wg-icon-btn svg { pointer-events: none; }\
+\
+.wg-exam-btn {\
+  border: 1.5px solid rgba(255,255,255,.6);\
+  background: rgba(255,255,255,.15);\
+  color: #fff;\
+  font-size: 11px; font-weight: 600;\
+  padding: 0 9px;\
+  height: 26px;\
+  border-radius: 999px;\
+  cursor: pointer;\
+  white-space: nowrap;\
+  display: flex; align-items: center; gap: 4px;\
+  transition: background .15s, opacity .15s;\
+  flex-shrink: 0;\
+  letter-spacing: .02em;\
+}\
+.wg-exam-btn:hover { background: rgba(255,255,255,.28); }\
+.wg-exam-btn svg { pointer-events: none; }\
+\
+.wg-end-exam-btn {\
+  border: 1.5px solid rgba(255,180,180,.7);\
+  background: rgba(220,50,50,.55);\
+  color: #fff;\
+  font-size: 11px; font-weight: 600;\
+  padding: 0 9px;\
+  height: 26px;\
+  border-radius: 999px;\
+  cursor: pointer;\
+  white-space: nowrap;\
+  display: none; align-items: center; gap: 4px;\
+  transition: background .15s, opacity .15s;\
+  flex-shrink: 0;\
+  letter-spacing: .02em;\
+}\
+.wg-end-exam-btn.active { display: flex; }\
+.wg-end-exam-btn:hover { background: rgba(200,30,30,.75); }\
+.wg-end-exam-btn svg { pointer-events: none; }\
+\
+.wg-iframe {\
+  flex: 1;\
+  border: none;\
+  display: block;\
+  width: 100%;\
+  min-height: 0;\
+}\
+';
+    shadow.appendChild(styleEl);
+
+    /* ── Panel ───────────────────────────────────────────────────────────── */
+    var panel = document.createElement('div');
+    panel.className = 'wg-panel hidden';    /* Apply responsive initial size (overrides CSS class defaults) */
+    (function () { var d = panelDims(); panel.style.width = d.w + 'px'; panel.style.height = d.h + 'px'; })();
+    /* Toolbar */
+    var toolbar = document.createElement('div');
+    toolbar.className = 'wg-toolbar';
+
+    /* Avatar (logo image or first letter of bot name) */
+    var avatar = document.createElement('div');
+    avatar.className = 'wg-avatar';
+    if (cfg.logo_url) {
+      var avatarImg = document.createElement('img');
+      avatarImg.src = cfg.logo_url;
+      avatarImg.alt = '';
+      avatarImg.className = 'wg-avatar-img';
+      avatar.appendChild(avatarImg);
+    } else {
+      avatar.textContent = (cfg.bot_name || 'T').charAt(0).toUpperCase();
+    }
+    toolbar.appendChild(avatar);
+
+    /* Dot (visual accent) */
+    var dot = document.createElement('span');
+    dot.className = 'wg-toolbar-dot';
+    toolbar.appendChild(dot);
+
+    var nameEl = document.createElement('span');
+    nameEl.className = 'wg-toolbar-name';
+    nameEl.textContent = cfg.bot_name;
+    toolbar.appendChild(nameEl);
+
+    /* Exam Mode button */
+    var examBtn = document.createElement('button');
+    examBtn.className = 'wg-exam-btn';
+    examBtn.title = 'Modo Examen';
+    examBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Examen';
+    examBtn.addEventListener('click', function () {
+      try { iframe.contentWindow.postMessage({ type: 'wg:exam_mode' }, baseUrl); } catch (_) {}
+      examBtn.style.display = 'none';
+      endExamBtn.classList.add('active');
+    });
+    toolbar.appendChild(examBtn);
+
+    /* Finalizar Examen button (shown only during active exam session) */
+    var endExamBtn = document.createElement('button');
+    endExamBtn.className = 'wg-end-exam-btn';
+    endExamBtn.title = 'Finalizar Examen';
+    endExamBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Finalizar';
+    endExamBtn.addEventListener('click', function () {
+      try { iframe.contentWindow.postMessage({ type: 'wg:end_exam' }, baseUrl); } catch (_) {}
+      endExamBtn.classList.remove('active');
+      examBtn.style.display = '';
+    });
+    toolbar.appendChild(endExamBtn);
+
+    /* Expand / contract button */
+    var expandBtn = document.createElement('button');
+    expandBtn.className = 'wg-icon-btn';
+    expandBtn.title = 'Ampliar';
+    expandBtn.innerHTML = iconExpand();
+    toolbar.appendChild(expandBtn);
+
+    /* Close button */
+    var minimizeBtn = document.createElement('button');
+    minimizeBtn.className = 'wg-icon-btn';
+    minimizeBtn.title = 'Minimizar';
+    minimizeBtn.innerHTML = iconMinus();
+    toolbar.appendChild(minimizeBtn);
+
+    /* Close/minimize button */
+    var closeBtn = document.createElement('button');
+    closeBtn.className = 'wg-icon-btn';
+    closeBtn.title = 'Cerrar';
+    closeBtn.innerHTML = iconClose();
+    toolbar.appendChild(closeBtn);
+
+    panel.appendChild(toolbar);
+
+    /* iFrame */
+    var iframe = document.createElement('iframe');
+    iframe.className = 'wg-iframe';
+    var iframeSrc = baseUrl + '/embed/' + encodeURIComponent(materiaId) + '?noheader=1';
+    if (apiKey)    iframeSrc += '&apikey='    + encodeURIComponent(apiKey);
+    if (matricula) iframeSrc += '&matricula=' + encodeURIComponent(matricula);
+    if (aulaId)    iframeSrc += '&aula_id='   + encodeURIComponent(aulaId);
+    if (pageUrl)   iframeSrc += '&page_url='  + encodeURIComponent(pageUrl);
+
+    /* ── Session persistence: read sessionStorage BEFORE setting iframe.src  */
+    /* sessionStorage survives page reloads in the same tab but is destroyed  */
+    /* when the tab is actually closed — perfect for Moodle tab navigation.   */
+    /*
+      Problem seen in Moodle: some sections reload in a way that can temporarily
+      omit/alter query params (matricula) or load the widget twice, causing a new
+      interaction_id even within the grace window.
+
+      Fix: persist a stable "identity" and a per-materia fallback so we can
+      resume even if params differ slightly on a subsequent reload.
+    */
+    var IDENTITY_KEY = 'ba_identity';
+    try {
+      if (matricula) sessionStorage.setItem(IDENTITY_KEY, JSON.stringify({ matricula: matricula, aula_id: aulaId || null, saved_at: Date.now() }));
+    } catch (_) {}
+    if (!matricula) {
+      try {
+        var identRaw = sessionStorage.getItem(IDENTITY_KEY);
+        var ident = identRaw ? JSON.parse(identRaw) : null;
+        if (ident && ident.matricula) matricula = ident.matricula;
+        if (!aulaId && ident && ident.aula_id) aulaId = ident.aula_id;
+      } catch (_) {}
+    }
+
+    var SESSION_KEY = 'ba_session__' + materiaId + (matricula ? '__' + matricula : '');
+    var FALLBACK_KEY = 'ba_session__' + materiaId;
+    // Grace period from backend config (WIDGET_SESSION_GRACE_MINUTES in .env), default 30 min
+    var SESSION_GRACE_MS = (cfg.session_grace_minutes || 30) * 60 * 1000;
+
+    var resumeInteractionId = (function () {
+      try {
+        function readKey(key) {
+          var raw = sessionStorage.getItem(key);
+          if (!raw) return null;
+          var saved = JSON.parse(raw);
+          if (!saved || !saved.interaction_id) return null;
+          if (Date.now() - saved.saved_at > SESSION_GRACE_MS) {
+            sessionStorage.removeItem(key);
+            return null;
+          }
+          return saved.interaction_id;
+        }
+        return readKey(SESSION_KEY) || readKey(FALLBACK_KEY);
+      } catch (_) { return null; }
+    })();
+
+    if (resumeInteractionId) {
+      iframeSrc += '&resume_session=' + encodeURIComponent(resumeInteractionId);
+    }
+
+    iframe.src   = iframeSrc;
+    iframe.title = cfg.bot_name;
+    iframe.setAttribute('allow', 'autoplay');
+    // Hardening: sandbox the iframe to reduce blast radius (keeps scripts/forms working).
+    iframe.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin');
+    panel.appendChild(iframe);
+
+    shadow.appendChild(panel);
+
+    /* ── Launcher button ─────────────────────────────────────────────────── */
+    var launchBtn = document.createElement('button');
+    launchBtn.className    = 'wg-btn';
+    launchBtn.title        = cfg.bot_name;
+    launchBtn.setAttribute('aria-label', cfg.bot_name);
+    launchBtn.innerHTML    = '<img src="' + baseUrl + '/ic_utel.png" alt="" aria-hidden="true">';
+    shadow.appendChild(launchBtn);
+
+    /* Hover tooltip (shown when FAB is hovered and panel is closed) */
+    var tooltip = null;
+    if (cfg.hover_text) {
+      tooltip = document.createElement('div');
+      tooltip.className = 'wg-tooltip';
+      tooltip.textContent = cfg.hover_text;
+      shadow.appendChild(tooltip);
+      launchBtn.addEventListener('mouseenter', function () {
+        if (!isOpen) tooltip.classList.add('wg-show');
+      });
+      launchBtn.addEventListener('mouseleave', function () {
+        tooltip.classList.remove('wg-show');
+      });
+    }
+
+    /* ── State ───────────────────────────────────────────────────────────── */
+    var isOpen     = false;
+    var isExpanded = false;
+
+    function openPanel() {
+      isOpen = true;
+      panel.classList.remove('hidden');
+      launchBtn.classList.add('wg-btn--open');
+      if (tooltip) tooltip.classList.remove('wg-show');
+      /* Ping backend to refresh last_activity_at so the idle-cleanup worker
+         doesn't close the session while the user is reading/navigating. */
+      if (activeInteractionId) {
+        fetch(baseUrl + '/api/v1/session/' + encodeURIComponent(activeInteractionId) + '/ping', {
+          method: 'POST', keepalive: true
+        }).catch(function () {});
+      }
+    }
+
+    function closePanel() {
+      isOpen = false;
+      panel.classList.add('hidden');
+      launchBtn.classList.remove('wg-btn--open');
+      if (isExpanded) contractPanel();
+    }
+
+    function expandPanel() {
+      isExpanded = true;
+      var d = expandedDims();
+      panel.style.width  = d.w + 'px';
+      panel.style.height = d.h + 'px';
+      expandBtn.innerHTML = iconContract();
+      expandBtn.title     = 'Reducir';
+    }
+
+    function contractPanel() {
+      isExpanded = false;
+      var d = panelDims();
+      panel.style.width  = d.w + 'px';
+      panel.style.height = d.h + 'px';
+      expandBtn.innerHTML = iconExpand();
+      expandBtn.title     = 'Ampliar';
+    }
+
+    launchBtn.addEventListener('click', function () {
+      isOpen ? closePanel() : openPanel();
+    });
+
+    expandBtn.addEventListener('click', function () {
+      isExpanded ? contractPanel() : expandPanel();
+    });
+
+    minimizeBtn.addEventListener('click', function () {
+      closePanel();
+    });
+
+    closeBtn.addEventListener('click', function () {
+      /* Just minimize the panel — session lives until inactivity timeout */
+      closePanel();
+    });
+
+    /* ── Sesión activa: track interaction_id para beforeunload ──────────── */
+    var activeInteractionId = resumeInteractionId || null;
+
+    /* Listen for session-ended event bubbled up from iframe */
+    window.addEventListener('message', function (evt) {
+      if (evt.source !== iframe.contentWindow || !evt.data) return;
+      if (evt.data.type === 'wg:session_ended') {
+        /* Session is truly over (hard end) — clear saved session */
+        closeBtn.title = 'Cerrar';
+        activeInteractionId = null;
+        endExamBtn.classList.remove('active');
+        examBtn.style.display = '';
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      }
+      if (evt.data.type === 'wg:new_session') {
+        closeBtn.title = 'Cerrar';
+        /* New conversation started — clear any old saved session */
+        activeInteractionId = null;
+        endExamBtn.classList.remove('active');
+        examBtn.style.display = '';
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      }
+      if (evt.data.type === 'wg:interaction_start') {
+        activeInteractionId = evt.data.interaction_id || null;
+        /* Persist the interaction_id so we can restore it after tab navigation */
+        if (activeInteractionId) {
+          try {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+              interaction_id: activeInteractionId,
+              saved_at: Date.now(),
+            }));
+            // Also persist a per-materia fallback key (helps when matricula param changes)
+            sessionStorage.setItem(FALLBACK_KEY, JSON.stringify({
+              interaction_id: activeInteractionId,
+              saved_at: Date.now(),
+            }));
+          } catch (_) {}
+        }
+      }
+    });
+
+    /* Guardar sesión al navegar fuera (tab de Moodle, F5, etc.)             */
+    /* NO enviamos sendBeacon aquí porque eso llama invalidate_session() en  */
+    /* el backend y limpia el contexto Redis al instante. En su lugar:       */
+    /* • Guardamos el interaction_id en sessionStorage (sobrevive recargas). */
+    /* • Dejamos que el job de idle-timeout cierre la sesión si el usuario   */
+    /*   no regresa en SESSION_IDLE_TIMEOUT_MINUTES (≥ WIDGET_SESSION_GRACE).*/
+    /* • Si el usuario regresa dentro del timeout → sesión aún active en     */
+    /*   Redis → contexto preservado → reanudación perfecta (tras rebuild).  */
+    window.addEventListener('beforeunload', function () {
+      if (!activeInteractionId) return;
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+          interaction_id: activeInteractionId,
+          saved_at: Date.now(),
+        }));
+        sessionStorage.setItem(FALLBACK_KEY, JSON.stringify({
+          interaction_id: activeInteractionId,
+          saved_at: Date.now(),
+        }));
+      } catch (_) {}
+      /* Clear any active exam state so it doesn't bleed into the next page load. */
+      /* sendBeacon is fire-and-forget and works even while the page is unloading. */
+      try {
+        navigator.sendBeacon(
+          baseUrl + '/api/v1/sessions/' + activeInteractionId + '/exam/clear'
+        );
+      } catch (_) {}
+    });
+
+    /* Recalculate panel size on resize */
+    window.addEventListener('resize', function () {
+      updateHostPosition();
+      if (isExpanded) {
+        expandPanel();
+      } else {
+        var d = panelDims();
+        panel.style.width  = d.w + 'px';
+        panel.style.height = d.h + 'px';
+      }
+    });
+  }
+
+  /* ─── SVG icons ────────────────────────────────────────────────────────── */
+  function iconChat() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 8.5l10 5 10-5L12 3z"/><path d="M6 11.2V17c0 1.9 2.7 3.5 6 3.5s6-1.6 6-3.5v-5.8L12 16 6 11.2z"/><line x1="20" y1="8.5" x2="20" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="15.5" r="1.2" fill="#fff"/></svg>';
+  }
+
+  function iconClose() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  }
+
+  function iconExpand() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+  }
+
+  function iconContract() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/></svg>';
+  }
+
+  function iconMinus() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  }
+})();

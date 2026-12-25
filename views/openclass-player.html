@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 1: Unidad I- Introducción a la ingenieria de Métodos | Open Class</title>
+
+    <!-- Hojas de estilo relativas -->
+    <link rel="stylesheet" href="../../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
+        .player-layout { display: flex; gap: 20px; max-width: 1500px; margin: 20px auto; padding: 0 20px; flex-wrap: wrap; align-items: flex-start; }
+        
+        /* Contenedor de Video */
+        .video-container { flex: 2.5; min-width: 650px; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .video-wrapper { width: 100%; height: 680px; position: relative; background: #000; }
+        .video-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* Panel Lateral */
+        .transcript-container { flex: 1; min-width: 340px; background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; display: flex; flex-direction: column; height: 680px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        
+        /* Pestañas */
+        .tab-header { display: flex; border-bottom: 1px solid #e0e0e0; background-color: #fafafa; }
+        .tab-btn { flex: 1; padding: 12px 10px; border: none; background: none; font-size: 0.85rem; font-weight: 600; color: #666; cursor: pointer; text-align: center; border-bottom: 2px solid transparent; }
+        .tab-btn.active { color: #008a00; border-bottom-color: #008a00; background: #fff; }
+        
+        /* Buscador */
+        .search-box { padding: 12px; border-bottom: 1px solid #eee; }
+        .search-input { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 20px; font-size: 0.85rem; outline: none; box-sizing: border-box; }
+        
+        /* Contenedor del Listado */
+        .content-panel { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+        .panel-item { padding: 12px; border-radius: 6px; font-size: 0.88rem; color: #444; line-height: 1.5; cursor: pointer; transition: background 0.2s ease; border-left: 3px solid transparent; background: #fafafa; }
+        .panel-item:hover { background-color: #f0f7f0; }
+        .panel-item.active { background-color: #e8f5e9; border-left-color: #008a00; color: #1b5e20; font-weight: 500; }
+        .timestamp { font-size: 0.75rem; color: #008a00; font-weight: 700; margin-bottom: 4px; display: block; }
+        .chat-user { font-weight: 700; color: #222; display: block; margin-bottom: 2px; }
+
+        /* Botón de reanudar auto-desplazamiento */
+        .resume-btn { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); background-color: #1976d2; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); display: none; z-index: 10; }
+        .resume-btn:hover { background-color: #1565c0; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header style="background: #ffffff; border-bottom: 1px solid #e0e0e0; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <a href="../../../../index.html" style="color: #008a00; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
+                <i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Volver a Mis Open Class
+            </a>
+            <h1 style="font-size: 1.25rem; font-weight: 700; color: #222; margin: 8px 0 0 0;">
+                Sesión 1: Unidad I- Introducción a la ingenieria de Métodos - Pantalla compartida con vista del orator
+            </h1>
+        </div>
+        <a href="https://drive.google.com/file/d/1K7y3157vr4Olz-ldDbjR0lqjRCntf0q7/view?usp=sharing" target="_blank" style="color: #666; font-size: 0.85rem; text-decoration: none;">
+            <i class="fa-solid fa-download"></i> Descargar video
+        </a>
+    </header>
+
+    <main class="player-layout">
+        
+        <!-- Video Google Drive -->
+        <section class="video-container">
+            <div class="video-wrapper">
+                <iframe id="main-video-iframe" src="https://drive.google.com/file/d/1K7y3157vr4Olz-ldDbjR0lqjRCntf0q7/preview" allow="autoplay"></iframe>
+            </div>
+        </section>
+
+        <!-- Lateral: Transcripción / Chat -->
+        <aside class="transcript-container">
+            
+            <div class="tab-header">
+                <button class="tab-btn active" id="btn-transcript" onclick="switchTab('transcript')">Transcripción</button>
+                <button class="tab-btn" id="btn-chat" onclick="switchTab('chat')">Mensajes de chat</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" class="search-input" id="search-input" placeholder="Buscar transcripción..." oninput="filterContent(this.value)">
+            </div>
+
+            <!-- Panel Transcripción -->
+            <div class="content-panel" id="transcript-panel" onscroll="handleManualScroll()">
+                <div class="panel-item active" onclick="selectItem(this)">
+                    <span class="timestamp">00:00</span>
+                    Bienvenidos a esta semana. Número 1 de la materia de ingeniería de métodos.
+                </div>
+                <div class="panel-item" onclick="selectItem(this)">
+                    <span class="timestamp">00:15</span>
+                    Mi nombre es César Gerardo Martínez Gallegos, y yo voy a ser el docente titular de esta materia.
+                </div>
+                <div class="panel-item" onclick="selectItem(this)">
+                    <span class="timestamp">00:40</span>
+                    Bueno, vamos un poquito de mi perfil, nos pidieron que incluyésemos esto más adelante todavía un poquito más de información.
+                </div>
+                <div class="panel-item" onclick="selectItem(this)">
+                    <span class="timestamp">01:30</span>
+                    Bueno, soy ingeniero electromecánico con especialidad en automatización industrial. Tengo una maestría en docencia e investigación.
+                </div>
+            </div>
+
+            <!-- Panel Mensajes de Chat Reales -->
+            <div class="content-panel" id="chat-panel" style="display: none;" onscroll="handleManualScroll()">
+                <div class="panel-item" onclick="selectItem(this)">
+                    <span class="timestamp">00:00:40</span>
+                    <span class="chat-user">Diego Gustavo Merchan Calle:</span>
+                    Buenas noches profe buenas noches compañeros
+                </div>
+                <div class="panel-item" onclick="selectItem(this)">
+                    <span class="timestamp">00:18:44</span>
+                    <span class="chat-user">Oscar Eduardo Malan Ilvis:</span>
+                    buenas noches mil disculpas no tengo microfonoy mi nombres es Oscar Malán soy de Ecuador y estudio la carrera de Ingeniería industrial y es por crecimiento personal y laboral estoy trabajando como topógrafo por el momento
+                </div>
+                <div class="panel-item" onclick="selectItem(this)">
+                    <span class="timestamp">00:36:24</span>
+                    <span class="chat-user">Diego Gustavo Merchan Calle:</span>
+                    optimización de tiempo
+                </div>
+            </div>
+
+            <!-- Botón Reanudar auto-desplazamiento -->
+            <button class="resume-btn" id="resume-btn" onclick="resumeAutoScroll()">
+                <i class="fa-solid fa-arrow-up" style="margin-right: 5px;"></i> Reanudar desplazamiento auto
+            </button>
+
+        </aside>
+
+    </main>
+
+    <script>
+        let currentTab = 'transcript';
+        let isAutoScrollPaused = false;
+        const resumeBtn = document.getElementById('resume-btn');
+
+        function handleManualScroll() {
+            isAutoScrollPaused = true;
+            resumeBtn.style.display = 'block';
+        }
+
+        function resumeAutoScroll() {
+            isAutoScrollPaused = false;
+            resumeBtn.style.display = 'none';
+            
+            const currentPanel = document.getElementById(`${currentTab}-panel`);
+            const activeItem = currentPanel.querySelector('.panel-item.active');
+            if (activeItem) {
+                activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function selectItem(element) {
+            const currentPanel = document.getElementById(`${currentTab}-panel`);
+            currentPanel.querySelectorAll('.panel-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            if (!isAutoScrollPaused) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('btn-transcript').classList.toggle('active', tab === 'transcript');
+            document.getElementById('btn-chat').classList.toggle('active', tab === 'chat');
+            
+            document.getElementById('transcript-panel').style.display = tab === 'transcript' ? 'flex' : 'none';
+            document.getElementById('chat-panel').style.display = tab === 'chat' ? 'flex' : 'none';
+            
+            document.getElementById('search-input').placeholder = tab === 'transcript' ? 'Buscar transcripción...' : 'Buscar en el chat...';
+            document.getElementById('search-input').value = '';
+            filterContent('');
+            
+            resumeAutoScroll();
+        }
+
+        function filterContent(query) {
+            const currentPanel = document.getElementById(`${currentTab}-panel`);
+            const items = currentPanel.querySelectorAll('.panel-item');
+            const term = query.toLowerCase();
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(term) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

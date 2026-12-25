@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Class | Sistemas de manufactura</title>
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
+        .player-layout { display: flex; gap: 20px; max-width: 1500px; margin: 20px auto; padding: 0 20px; flex-wrap: wrap; align-items: flex-start; }
+        .video-container { flex: 2.5; min-width: 650px; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .video-wrapper { width: 100%; height: 680px; position: relative; background: #000; }
+        .video-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
+        .transcript-container { flex: 1; min-width: 340px; background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; display: flex; flex-direction: column; height: 680px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .tab-header { display: flex; border-bottom: 1px solid #e0e0e0; background-color: #fafafa; padding: 14px 16px; align-items: center; justify-content: space-between; }
+        .tab-title { font-size: 0.95rem; font-weight: 700; color: #008a00; margin: 0; display: flex; align-items: center; gap: 8px; }
+        .search-box { padding: 12px; border-bottom: 1px solid #eee; }
+        .search-input { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 20px; font-size: 0.85rem; outline: none; box-sizing: border-box; }
+        .content-panel { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+        .panel-item { padding: 12px; border-radius: 6px; font-size: 0.88rem; color: #444; line-height: 1.5; cursor: pointer; transition: background 0.2s ease; border-left: 3px solid transparent; background: #fafafa; }
+        .panel-item:hover { background-color: #f0f7f0; }
+        .panel-item.active { background-color: #e8f5e9; border-left-color: #008a00; color: #1b5e20; font-weight: 500; }
+        .timestamp { font-size: 0.75rem; color: #008a00; font-weight: 700; margin-bottom: 4px; display: block; }
+        .chat-user { font-weight: 700; color: #222; display: block; margin-bottom: 2px; }
+        .resume-btn { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); background-color: #1976d2; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); display: none; z-index: 10; }
+    </style>
+</head>
+<body>
+    <header style="background: #ffffff; border-bottom: 1px solid #e0e0e0; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <a href="listaopenclass.html" style="color: #008a00; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
+                <i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Volver a Sistemas de manufactura
+            </a>
+            <h1 id="class-title" style="font-size: 1.25rem; font-weight: 700; color: #222; margin: 8px 0 0 0;">
+                Cargando clase...
+            </h1>
+        </div>
+        <a id="download-link" href="#" target="_blank" style="color: #666; font-size: 0.85rem; text-decoration: none;">
+            <i class="fa-solid fa-download"></i> Descargar video
+        </a>
+    </header>
+
+    <main class="player-layout">
+        <section class="video-container">
+            <div class="video-wrapper">
+                <iframe id="video-iframe" src="" allow="autoplay" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <aside class="transcript-container">
+            <div class="tab-header">
+                <h2 class="tab-title"><i class="fa-regular fa-comments"></i> Mensajes de chat</h2>
+                <a id="chat-drive-link" href="#" target="_blank" style="font-size: 0.78rem; color: #008a00; text-decoration: none; font-weight: 600; display: none;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver chat .txt
+                </a>
+            </div>
+            <div class="search-box">
+                <input type="text" class="search-input" id="search-input" placeholder="Buscar en el chat..." oninput="filterContent(this.value)">
+            </div>
+            <div class="content-panel" id="chat-panel" onscroll="handleManualScroll()"></div>
+            <button class="resume-btn" id="resume-btn" onclick="resumeAutoScroll()">
+                <i class="fa-solid fa-arrow-up"></i> Reanudar desplazamiento auto
+            </button>
+        </aside>
+    </main>
+
+    <script>
+        const CLASES = {
+            "25": { titulo: "Taller de apoyo académico - Semana 1", videoId: "1lY79yy_JY3JRrOPMRmf44D2nfJ-hEFod", chatId: "1Vg4kWPaeNJEhJ0Bv6QbccujCCUhMic-e", chat: [] },
+            "23": { titulo: "Unidad 1 - Generalidades de la producción", videoId: "15jUNpjaUbkkFkQDqIM3PMrzZS2iI3sBk", chatId: "11Fc3gt67PgOwtbDZk6k85pMjIpSaUW0N", chat: [] },
+            "22": { titulo: "Semana 1", videoId: "1SmChM4PIYmIKBwaM4kW6HWV9HIGcn20i", chatId: "1s9Q_IEVXr0mVboT6_ckyRMBcQ3wzs20F", chat: [] },
+            "21": { titulo: "Planeación agregada de producción", videoId: "190ux51sXvtDt56pt6xpzxNpaMJZfX2MQ", chatId: "1vIzX1XuLTyIRmZyQ0nMx4H7gNgEAwYVc", chat: [] },
+            "20": { titulo: "Planeación agregada de producción", videoId: "1DfOpZBruJBIw1-F-aBTp9WGkloTfHSQ_", chatId: "1CVMIoEgahUN8v9gc3itY5xKb5Qnxp6A6", chat: [] },
+            "19": { titulo: "Unidad 2 - Planeación agregada integrada de producción", videoId: "1uzDwSfCf0v1OWeSb0q1QwRNs-DdJdgOO", chatId: null, chat: [] },
+            "18": { titulo: "Taller de apoyo académico - Semana 3", videoId: "1nWpKezWD2wijYc_bM7KX6HDFrA-M7C5c", chatId: "14yh9AUyqUsaJLz7hYXeOpLIe8dsTjUq9", chat: [] },
+            "17": { titulo: "Balanceo de línea de ensamble I", videoId: "1n5w20oKM8aJNfyPrDO6Fj3_alJlV8_WF", chatId: "16MP8bHxfWbzxxjQNqHFRfoc82xrkVikg", chat: [] },
+            "16": { titulo: "Balanceo de líneas de ensamble parte 1", videoId: "1uWGvWZbfeQSdnPTGy2g_sR0HfCeqpHPF", chatId: "1eOxeS4aCKS4tu6yuXE6tAXtYrQFTcsRQ", chat: [] },
+            "15": { titulo: "Unidad 3 - Balanceo de líneas de ensamble", videoId: "1k7Na0s8Bsz1LoY7uLbDSLIQi3AWDXUJ4", chatId: "1-ZHqCl9UTkJ_JQrGfcipHbL8MRHVMJ5S", chat: [] },
+            "14": { titulo: "Taller Mentes curiosas - Semana 4", videoId: "13PYhP7lHPJ7B75Tctt-fNfUIVYQ09lxi", chatId: "1UGdTDO62wVRUExIyi3nl2z2APyE7PgKV", chat: [] },
+            "13": { titulo: "Semana 6 - Métodos de Integración", videoId: "1wIOMx6AF65_dwYAWpXyQvpxyCTRa0azp", chatId: "1B1_rO-EfwaGHTMN3RVOvW-ZAXHGZTjfQ", chat: [] },
+            "12": { titulo: "Semana 6 - Métodos de integración (1ra parte)", videoId: "1WUG9DAhP2Zl7p8k2RFzf88LjpGUUhChb", chatId: "1ognkg4KfNHZzHahUnMjMqF1BOCenZKs3", chat: [] },
+            "11": { titulo: "Semana 6 - Métodos de integración (parte 1)", videoId: "1rVTZNz6hDy6wW5AjtcsYvHpaQg_PYb0O", chatId: "1gPPQpQvHhqzUWQlFHrZkL1eyl2ys-xVm", chat: [] },
+            "10": { titulo: "Semana 6 - Métodos de integración", videoId: "1LmRnPp1xmzC97RqvHfBSHHbjqXKw7i0h", chatId: "1VzswedXAmrW50Q1IrEjl9rgCxXeynjBM", chat: [] },
+            "9":  { titulo: "Semana 6 - Taller de recuperación académica - Semana 6 (Clase 1)", videoId: "1nOA5wr5GAm55d0xN3k13aNLMm-OWX88V", chatId: "11PqNe6PECSltSXpoct2-gJf9-EhIAIYN", chat: [] },
+            "8":  { titulo: "Semana 6 - Métodos de integración", videoId: "16vY4dRQlplvuRuEbd3tpixZqU_xqQJ6V", chatId: "1a-uzwJZSqHdnp0l5R6Ldb6SpXIgbsu3u", chat: [] },
+            "7":  { titulo: "Semana 7 - Recuperación semana 5 y 6", videoId: "1VOZOZ-562k2y36DYmjR-zsZLEm9o009X", chatId: "1MVvbG6Ib9-FVWPOWFOgRWWuF7fT9RleE", chat: [] },
+            "6":  { titulo: "Semana 7 - Recuperación semana 3 y 4", videoId: "1VtfnJgf0hz1olGDdy0dXyl5R94_67YIs", chatId: null, chat: [] },
+            "5":  { titulo: "Semana 7", videoId: "1Z82qerprjh4WIYrrEshxWA0TdeRg3_hK", chatId: null, chat: [] },
+            "4":  { titulo: "Semana 7 - Open class de recuperación Semanas 3 y 4", videoId: "1Sk37J0_ZcsghTqCgMeeVZ1M3WOV_ovfm", chatId: null, chat: [] },
+            "3":  { titulo: "Semana 7 - Taller de recuperación académica - Semana 7 (Clase 1)", videoId: "1TAhHJ2_3qHsgEmHI5JuxnEaeZp8gPyAj", chatId: "1s-V4K3-KxZzskC-yEBMo8nGHsquf5Fa5", chat: [] },
+            "2":  { titulo: "Semana 7", videoId: "17AZzqSAIQpL6-azCuFeYY3sT5fV5fric", chatId: "124JFX_GClaTp7MeHxqr3aQxHscQs6eBo", chat: [] },
+            "1":  { titulo: "Semana 7 - Recuperación 3", videoId: "1IkDD0lJOKPoh-VjAzmWp_pp0TCqTkywW", chatId: null, chat: [] }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const claseId = params.get('clase');
+        const clase = CLASES[claseId];
+
+        const titleEl = document.getElementById('class-title');
+        const iframeEl = document.getElementById('video-iframe');
+        const downloadEl = document.getElementById('download-link');
+        const chatPanel = document.getElementById('chat-panel');
+        const chatDriveLink = document.getElementById('chat-drive-link');
+
+        if (!clase) {
+            titleEl.textContent = "Clase no encontrada";
+            downloadEl.style.display = "none";
+            chatPanel.innerHTML = `<div class="panel-item">No se encontró la clase solicitada. Vuelve a la lista e inténtalo de nuevo.</div>`;
+        } else {
+            document.title = `${clase.titulo} | Open Class`;
+            titleEl.textContent = clase.titulo;
+            iframeEl.src = `https://drive.google.com/file/d/${clase.videoId}/preview`;
+            downloadEl.href = `https://drive.google.com/file/d/${clase.videoId}/view?usp=sharing`;
+
+            if (clase.chatId) {
+                chatDriveLink.href = `https://drive.google.com/file/d/${clase.chatId}/view?usp=sharing`;
+                chatDriveLink.style.display = "inline-flex";
+            }
+
+            if (clase.chat.length > 0) {
+                chatPanel.innerHTML = clase.chat.map((msg, i) => `
+                    <div class="panel-item ${i === 0 ? 'active' : ''}" onclick="selectItem(this)">
+                        <span class="timestamp">${msg.time}</span>
+                        <span class="chat-user">${msg.user}:</span>
+                        ${msg.text}
+                    </div>
+                `).join('');
+            } else if (clase.chatId) {
+                chatPanel.innerHTML = `<div class="panel-item">Esta sesión tiene archivo de chat en Drive. Puedes abrirlo con el enlace <strong>Ver chat .txt</strong> de arriba o pegar sus mensajes en <code>CLASES["${claseId}"].chat</code>.</div>`;
+            } else {
+                chatPanel.innerHTML = `<div class="panel-item">No hay mensajes de chat registrados para esta sesión.</div>`;
+            }
+        }
+
+        let isAutoScrollPaused = false;
+        const resumeBtn = document.getElementById('resume-btn');
+        function handleManualScroll() { isAutoScrollPaused = true; resumeBtn.style.display = 'block'; }
+        function resumeAutoScroll() {
+            isAutoScrollPaused = false; resumeBtn.style.display = 'none';
+            const activeItem = chatPanel.querySelector('.panel-item.active');
+            if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function selectItem(element) {
+            document.querySelectorAll('.panel-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            if (!isAutoScrollPaused) element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function filterContent(query) {
+            const items = document.querySelectorAll('.panel-item');
+            const term = query.toLowerCase();
+            items.forEach(item => item.style.display = item.textContent.toLowerCase().includes(term) ? 'block' : 'none');
+        }
+    </script>
+</body>
+</html>

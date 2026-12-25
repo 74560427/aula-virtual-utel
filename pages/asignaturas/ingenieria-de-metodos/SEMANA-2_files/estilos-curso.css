@@ -1,0 +1,741 @@
+
+@charset "UTF-8";
+/* CSS Document */
+
+* {
+  border: 0;
+  padding: 0;
+  outline: none;
+}
+
+/******* estilos-curso ********/
+a.btnSemana1,
+a.btnSemana2,
+a.btnSemana3,
+a.btnSemana4,
+a.btnSemana4,
+a.btnSemana5,
+a.btnSemana6,
+a.btnSemana7 {
+  display: inline-block;
+  width: 152px;
+  height: 59px;
+  margin: 6px 18px 2px 0;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  padding-top: 3px;
+}
+.txtSemana {
+  margin-top: 16px;
+  margin-left: 29px;
+  display: inline-block;
+}
+.txtNumero {
+  font-size: 30px;
+  font-weight: bold;
+}
+.btnContainer {
+  display: inline-block;
+  width: 170px;
+}
+.btnSemana1 {
+  background-color: #008B82;
+}
+.btnSemana2 {
+  background-color: #059b90;
+}
+.btnSemana3 {
+  background-color: #2f3840;
+}
+.btnSemana4 {
+  background-color: #3f4c56;
+}
+.btnSemana5 {
+  background-color: #2982bd;
+}
+.btnSemana6 {
+  background-color: #4f9fcd;
+}
+.btnSemana7 {
+  background-color: #8DB2CE;
+}
+a.btnPuntosExtra {
+  display: inline-block;
+  width: 152px;
+  height: 38px;
+  padding-top: 100px;
+  text-decoration: none;
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+}
+.btnPuntosExtra {
+  background: url(img/icono_puntos_extra.svg) no-repeat 51px 23px;
+  background-color: #bb9ddd;
+}
+td>.btncaso {
+    white-space: nowrap;
+}
+.fecha {
+  color: #666666;
+  font-size: 13px;
+  letter-spacing: 0.001em;
+  padding-right: 18px;
+  display: inline-block;
+}
+.title1 {
+  font-size: 25px;
+}
+.plecaVerde {
+  display: block;
+  background-color: #c8dab6;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 18px;
+  width: 674px;
+}
+.unidadTitulo {
+  font-size: 18px;
+}
+.unidad {
+  font-size: 22px;
+}
+#load a {
+  color: #ffffff;
+}
+#load a:hover {
+  color: #2b303b !important;
+  background: #ffffff;
+  -webkit-box-shadow: 0px 3px 5px 0px rgba(100, 100, 112, 1);
+  -moz-box-shadow: 0px 3px 5px 0px rgba(100, 100, 112, 1);
+  box-shadow: 0px 3px 5px 0px rgba(100, 100, 112, 1);
+}
+.activity_info {
+  visibility: hidden;
+  display: none;
+}
+
+.a-titulo-unidad {
+  color: #666 !important;
+  background: none;
+}
+.a-titulo-unidad:hover {
+  background: none !important;
+  color: #1d618c !important;
+  box-shadow: none !important
+}
+.plus-small {
+  font-size: 15px !important;
+  padding-left: 5px;
+  color: #2982bd !important;
+}
+
+/******* estilos-curso2 ********/
+#cont_semana {
+  margin-top: 0px;
+  padding: 0;
+  width: 100%;
+}
+.bloque_impar {
+  background-color: #ebebeb;
+  margin-top: 0px;
+  padding: 2%;
+  width: 96%;
+  min-height: 200px;
+}
+.bloque_par {
+  margin-top: 0px;
+  padding: 2%;
+  width: 96%;
+  min-height: 200px;
+}
+.theme-dark .bloque_impar,
+.theme-dark .bloque_par,
+.theme-dark.path-grade-report-user .user-report-container, 
+.theme-dark.grade-report-user .user-report-container,
+.theme-dark.path-grade-report-user .user-grade thead th,
+.theme-dark.grade-report-user .user-grade thead th,
+.theme-dark.path-grade-report-user .user-grade td,
+.theme-dark.grade-report-user .user-grade td {
+	background-color: var(--dark);
+}
+.theme-dark .rui-sidebar-nav-item-link,
+.theme-dark .rui-sidebar-nav-item-link.active,
+.theme-dark .rui-sidebar-nav-item-link .rui-sidebar-nav-icon,
+.theme-dark .rui-sidebar-nav-item-link:hover .rui-sidebar-nav-icon {
+    color: #ececfd;
+}
+.contenedorVideo {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  padding-top: 25px;
+  height: 0;
+}
+.contenedorVideo iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+img.imgResp {
+  max-width: 100%;
+  height: auto;
+}
+/* Estilos para botones */
+.boton {
+  padding: 20px 0;
+}
+.boton a,
+.boton a:visited {
+  padding: 8px 0;
+  font-family: "GothamRnd-Book", "Helvetica Neue", Helvetica, Arial, Verdana, sans-serif;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  border-radius: 6px;
+  behavior: url(PIE.htc);
+}
+.boton a:hover {
+  color: #ffffff !important;
+}
+.verde a,
+.verde a:visited {
+  background-color: #85c14d;
+}
+.verde-obscuro a,
+.verde-obscuro a:visited {
+  background-color: #008a5d;
+}
+.obscuro a,
+.obscuro a:visited {
+  background-color: #555555;
+}
+.negro a,
+.negro a:visited {
+  background-color: #666965;
+}
+.negro a:hover {
+  background: black;
+}
+.gris a,
+.gris a:visited {
+  background-color: #9e9e9d;
+}
+.rojo {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #cbcccb;
+}
+.rojo a,
+.rojo a:visited {
+  background-color: #ea2326;
+  font-size: 1.1rem;
+}
+.pasos li {
+  padding: 10px 0;
+  list-style-type: none;
+}
+.pasos li span {
+  display: inline-block;
+  margin-right: 8px;
+  padding-top: 3px;
+  width: 30px;
+  height: 30px;
+  background: #008a5d;
+  font-size: 1.4rem;
+  color: #ffffff;
+  text-align: center;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
+  border-radius: 50px;
+  behavior: url(PIE.htc);
+  font-family: "GothamRnd-Book", "Helvetica Neue", Helvetica, Arial, Verdana, sans-serif;
+  vertical-align: middle;
+  line-height: 1.5rem;
+}
+.boton.negro a {
+  margin: auto;
+}
+.mobilefooter {
+  display: none;
+}
+#nav-drawer .list-group-item-action.active + .list-group-item[data-key="myhome"] {
+  display: none;
+}
+.solicita-psw-btn,
+#solicita-psw-btn {
+	white-space: normal;
+}
+iframe {
+	max-width: 100%;
+}
+nav, .btn {
+	box-shadow: none !important;
+}
+
+@media (max-width: 425px) {
+  .no-overflow {
+    overflow: visible;
+  }
+}
+
+/*Estilo del botón del calendario ****************************/
+/**
+ * AddToCalendar Blue Style
+ * http://addtocalendar.com
+ */
+
+/* Base */
+
+#oc td {
+	vertical-align: text-top;
+}
+#oc .addtocalendar var {
+	display: none;
+}
+
+#oc .addtocalendar {
+	position: relative;
+	display: inline-block;
+	background: transparent !important;
+	margin-top: 25px;
+}
+#oc .addtocalendar {
+	margin: 5px 0 0;
+}
+@media (max-width: 641px) {
+	#oc .addtocalendar {
+		margin: 10px 0 0;
+	}
+}
+.atcb-link {
+	display: block;
+	outline: none !important;
+	cursor: pointer;
+}
+
+.atcb-link:focus ~ ul,
+.atcb-link:active ~ ul,
+.atcb-list:hover {
+	visibility: visible;
+}
+
+.atcb-list {
+	visibility: hidden;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 170px;
+	z-index: 900;
+}
+
+.atcb-list,
+.atcb-item {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background: #fff;
+}
+
+.atcb-item {
+	float: none;
+	text-align: left;
+}
+
+.atcb-item-link {
+	text-decoration: none;
+	outline: none;
+	display: block;
+}
+
+.atcb-item.hover,
+.atcb-item:hover {
+	position: relative;
+	z-index: 900;
+	cursor: pointer;
+	text-decoration: none;
+	outline: none;
+}
+
+
+/* Blue */
+
+.atc-style-blue .atcb-link,
+.atc-style-blue .atcb-link:hover,
+.atc-style-blue .atcb-link:active,
+.atc-style-blue .atcb-link:focus {
+	margin-top: 0;
+	padding: 5px 10px;
+	color: #409cdb;
+	text-decoration: none;
+	outline: none;
+	line-height: 20px;
+	vertical-align: middle;
+
+	background: #fff;
+	border: 1px solid #409cdb;
+	border-radius: 4px;
+	zoom: 1;
+}
+
+.atc-style-blue .atcb-link:hover {
+	margin-top: 0;
+	padding: 5px 10px;
+	color: #fff;
+	/*font-size: 14px;*/
+	text-decoration: none;
+	outline: none;
+	line-height: 20px;
+	vertical-align: middle;
+	background: #409cdb;
+	border: 1px solid #409cdb;
+	border-radius: 4px;
+	zoom: 1;
+}
+
+.atc-style-blue .atcb-list {
+	width: 170px;
+	border-radius: 2px;
+	box-shadow: 0 0 5px #AAA;
+}
+
+.atc-style-blue .atcb-list,
+.atc-style-blue .atcb-item {
+	background: #fff;
+	color: #000;
+}
+
+.atc-style-blue .atcb-item,
+.atc-style-blue .atcb-item-link {
+	line-height: 1.3em;
+	vertical-align: middle;
+	zoom: 1;
+}
+
+.atc-style-blue .atcb-item-link,
+.atc-style-blue .atcb-item-link:hover,
+.atc-style-blue .atcb-item-link:active,
+.atc-style-blue .atcb-item-link:focus {
+	color: #000;
+	font-size: 14px;
+	text-decoration: none;
+	outline: none;
+	padding: 5px 10px;
+}
+
+.atc-style-blue .atcb-item-link:hover,
+.atc-style-blue .atcb-item-link:active,
+.atc-style-blue .atcb-item-link:focus {
+	color: #fff;
+}
+
+.atc-style-blue .atcb-item.hover,
+.atc-style-blue .atcb-item:hover {
+	background: rgb(66, 129, 244);
+}
+
+@media(max-width: 768px) {
+	.boton_open {
+		white-space: normal;
+		display: inline-block;
+		width: auto;
+		text-align: center;
+	}
+}
+@media(max-width: 480px) {
+	table.flexible th {
+		word-break: break-word;
+	}
+}
+/*-----------------------------------------------------
+fin Open Class
+-----------------------------------------------------*/
+
+/*---------------------------------------------------------------------------------------
+  estilos ONU
+---------------------------------------------------------------------------------------*/
+body:not(.tema-utel-moove) #page-wrapper nav.navbar .logo img {
+	max-height: 52px;
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar {
+	background-color: #458bca !important
+}
+.usertext {
+	color: #fff
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar .icon {
+	color: rgba(255, 255, 255, .8);
+	-webkit-transition: all .4s;
+	-o-transition: all .4s;
+	transition: all .4s
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar .dropdown-menu .icon:before {
+	color: rgb(70 139 202);
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar .icon:hover {
+	color: #fff
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar .d-inline-block.mr-3 button {
+	background-color: #458bca !important;
+	border: solid 1px #fff !important
+}
+.cursoONU .card-img {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    max-height: 93%;
+}
+.cursoONU .card-img-overlay {
+	position: static;
+}
+.cursoONU .card-img-overlay .img {
+	height: fit-content;
+	border-radius: 1rem, 1rem, 0, 0
+}
+body #page .cursoONU .btn-link {
+	background: none;
+	text-align: center;
+	display: block;
+	height: auto;
+	min-height: 140px;
+	margin: .5rem;
+	background-color: #f9f9f9 !important;
+	color: #8d8d8d;
+	-webkit-box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .19) !important;
+	box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .19) !important
+}
+body #page .cursoONU .btn-link-wrap-text {
+	white-space: normal !important;
+	word-wrap: break-word !important
+}
+.cursoONU a.btn i,
+.cursoONU #page-grade-grading-manage .actions a.action i,
+#page-grade-grading-manage .actions .cursoONU a.action i,
+.cursoONU #rubric-rubric.gradingform_rubric a.addcriterion i,
+#rubric-rubric.gradingform_rubric .cursoONU a.addcriterion i {
+	font-size: 1.875rem
+}
+.cursoONU a.btn p,
+.cursoONU #page-grade-grading-manage .actions a.action p,
+#page-grade-grading-manage .actions .cursoONU a.action p,
+.cursoONU #rubric-rubric.gradingform_rubric a.addcriterion p,
+#rubric-rubric.gradingform_rubric .cursoONU a.addcriterion p {
+	white-space: normal;
+	line-height: 1.4
+}
+body #page .cursoONU .btn-link:hover {
+	background-color: #8d8d8d !important;
+	color: white
+}
+
+body #page .objetivoONU ul.nav-pills {
+	margin-top: 1rem;
+	margin-bottom: 1rem
+}
+body #page h3,
+.objetivoONU .strong {
+	color: #458bca !important
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar ul.menu-accesos.navbar-nav {
+	font-size: .875rem;
+	padding-left: 10px;
+}
+body:not(.tema-utel-moove) #page-wrapper nav.navbar ul.menu-accesos.navbar-nav .nav-item > a {
+	color: #fff;
+	text-transform: none;
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar ul.menu-accesos .dropdown-item {
+	font-size: 0.875rem;
+	padding: .25rem 1rem .25rem 2rem;
+	position: static;
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar ul.menu-accesos .dropdown-item:hover,
+body:not(.tema-utel-moove) #page-wrapper .navbar ul.menu-accesos .dropdown-item:focus {
+	background-color: rgba(70, 139, 202, 0.2);
+}
+body:not(.tema-utel-moove) #page-wrapper .navbar ul.menu-accesos .dropdown-item i {
+	position: absolute;
+	margin: 5px 0 5px -1.1rem;
+}
+.courseindex .courseindex-section {
+    background-color: transparent!important;
+}
+
+/*---------------------------------------------------------------------------------------
+  fin estilos ONU
+---------------------------------------------------------------------------------------*/
+
+.rui-topbar .navbar-nav .nav-link {
+    padding: 9px 15px;
+}
+.menu-accesos a {
+    gap: 5px;
+}
+.theme-dark .rui-topbar .navbar-nav .nav-link {
+    color: #ebedf7;
+	border-radius: 7px;
+}
+.theme-dark .rui-topbar .navbar-nav .nav-link:hover {
+    background-color: #1d202d;
+    color: #d0d3e3;
+}
+.webchatStartButtonContainer {
+		left: unset !important;
+		right: 16px !important;
+		top: unset !important;
+		bottom: 156px;
+		z-index: 888888888 !important;
+}
+.webchatContainer {
+	  right: 18px !important;
+	  bottom: 230px !important;
+	  height: calc(100% - 300px) !important;
+	  /* z-index: 888888889 !important; */
+}
+
+/*-----------------------------------------------------
+logos alianzas 
+-----------------------------------------------------*/
+body[class*="tema-alianza-"] nav.navbar .navbar-brand {
+	align-self: normal;
+}
+body[class*="tema-alianza-"] .navbar-brand .logo {
+	background-image: url('//aula12dev.utel.edu.mx/pluginfile.php/1/theme_moove/logo/1610647610/logo_mi_utel.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	height: calc(100% - 0px);
+}
+body[class*="tema-alianza-"] nav.navbar .navbar-brand .logo img {
+	opacity: 0;
+}
+
+/*logo IEBS*/
+body.tema-alianza-iebs .navbar-brand .logo {
+	background-image: url('http://oyentes.dev.utel.mx/wp-content/uploads/2019/11/oyentes_logo_white.png');
+}
+
+#participants thead {
+    position: static !important;
+}
+
+.local-mail-navbar-count.svelte-1aihbok.svelte-1aihbok {
+    position: absolute;
+    padding: 4px;
+    right: 0;
+    min-width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #5319C3;
+    color: #ddd1f3;
+    border-radius: 16px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/*-----------------------------------------------------
+media queries
+-----------------------------------------------------*/
+@media (max-width: 991px) {
+	.cursoONU .card-img {
+		opacity: 40%;
+	}
+}
+@media (max-width: 767px) {
+	body:not(.tema-utel-moove) #page-wrapper nav.navbar .logo img {
+		max-width: 100%;
+		display: none;
+	}
+	body:not(.tema-utel-moove) #page-wrapper nav.navbar .navbar-brand.has-logo .logo {
+		width: 160px;
+		height: 52px;
+		display: inline-block !important;
+		background-image: url('https://d24e6bicrf7tv9.cloudfront.net/theme/trema/images/logoUtelCifalUnitar-bco.png');
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar .usermenu .avatar.current img {
+		height: 1.6rem;
+		width: 1.6rem;
+		margin-top: 10px;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar .nav-avatar {
+		justify-content: flex-end;
+		flex-direction: column-reverse;
+		padding-left: 10px;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar .popover-region {
+		margin-right: 2px;
+		margin-left: 2px;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar-expand .navbar-nav .nav-link {
+		padding: 0;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar .popover-region-toggle {
+		width: 20px;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar .d-inline-block.mr-3 button {
+		padding: 6px;
+		margin-right: 10px !important;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar .icon {
+		font-size: .675rem;
+		margin-right: 0;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar ul.menu-accesos.navbar-nav {
+		max-width: 90px;
+		display: flex !important;
+		padding-left: 0;
+	}
+	body:not(.tema-utel-moove) #page-wrapper nav.navbar ul.menu-accesos.navbar-nav .nav-item > a {
+		margin-left: 0;
+		font-size: .675rem;
+	}
+	body:not(.tema-utel-moove) #page-wrapper nav.navbar div[data-region="drawer-toggle"] {
+		margin-right: 0px !important;
+	}
+	body:not(.tema-utel-moove) #page-wrapper .navbar.fixed-top .dropdown .dropdown-menu {
+		right: 20px;
+		left: auto;
+	}
+	div#page-navbar {
+		overflow: auto;
+	}
+	#page-navbar .breadcrumb {
+		width: max-content;
+	}
+}
+@media (max-width: 425px) {
+	body:not(.tema-utel-moove) #page-wrapper nav.navbar .navbar-brand.has-logo .logo {
+		width: 125px;
+	}
+	.webchatStartButtonContainer {
+		left: unset !important;
+		right: 8px !important;
+		top: unset !important;
+		bottom: 132px;
+	}
+	.webchatContainer {
+		width: calc(100% - 16px) !important;
+		right: 8px !important;
+		bottom: 207px !important;
+		max-height: calc(100% - 280px) !important;
+	}
+}
+@media (min-width: 1200px) {
+	#page.drawers.show-drawer-right #topofscroll {
+	    padding-right: 0!important;
+	}
+}

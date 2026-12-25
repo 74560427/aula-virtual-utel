@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño de Estaciones de Trabajo - Panel Interactivo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#00a82d',
+                        brandGreenHover: '#008a24',
+                        brandPurple: '#4c1d95',
+                        brandPurpleDark: '#3b0764'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scrollbar for modals */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .modal-animate-in {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#f8f9fa] font-sans min-h-screen flex flex-col justify-between text-gray-800 antialiased selection:bg-brandGreen selection:text-white">
+
+    <!-- HEADER SECTION -->
+    <header class="w-full pt-4 md:pt-6 px-4 md:px-8 max-w-7xl mx-auto flex justify-between items-center">
+        <div class="bg-brandGreen text-white px-6 md:px-8 py-3 rounded-r-full rounded-l-2xl shadow-md transition-all duration-300 hover:shadow-lg">
+            <h1 class="text-xl md:text-3xl font-extrabold tracking-tight">Diseño de estaciones de trabajo</h1>
+        </div>
+        <!-- Logo Badge Placeholder -->
+        <div class="hidden sm:flex items-center space-x-1 font-bold text-2xl text-brandGreen">
+            <span class="text-3xl font-black">Ut</span>
+            <span class="text-xs uppercase tracking-wider block leading-tight border-l-2 border-brandGreen pl-1">Universidad</span>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-10 flex-grow flex flex-col justify-center w-full">
+        
+        <!-- Introductory Paragraph -->
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 mb-8">
+            <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify md:text-left">
+                El diseño de estaciones de trabajo es crucial en la ingeniería industrial y de sistemas, ya que influye directamente en la productividad, la eficiencia y la salud de los trabajadores. Este diseño debe considerar varios aspectos, como la ergonomía, la antropometría y las condiciones ambientales del trabajo, para crear entornos seguros y cómodos que permitan a los trabajadores realizar sus tareas de manera eficiente y sin riesgos para su salud.
+            </p>
+        </div>
+
+        <!-- Prompt Message -->
+        <div class="text-center mb-8">
+            <h2 class="text-brandGreen text-lg md:text-2xl font-bold tracking-wide animate-pulse">
+                Da clic en los recuadros para saber más...
+            </h2>
+        </div>
+
+        <!-- Interactive 2x2 Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto w-full">
+            
+            <!-- CARD 1: Ergonomía -->
+            <button onclick="openModal('modal-ergonomia')" class="group relative bg-brandGreen hover:bg-brandGreenHover text-white p-5 md:p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center space-x-5 text-left w-full focus:outline-none focus:ring-4 focus:ring-green-300">
+                <div class="bg-white/20 p-3.5 rounded-full shrink-0 group-hover:scale-110 transition-transform duration-300 border-2 border-white/40">
+                    <svg class="w-10 h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl md:text-2xl font-bold tracking-wide">Ergonomía</span>
+            </button>
+
+            <!-- CARD 2: Antropometría -->
+            <button onclick="openModal('modal-antropometria')" class="group relative bg-brandGreen hover:bg-brandGreenHover text-white p-5 md:p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center space-x-5 text-left w-full focus:outline-none focus:ring-4 focus:ring-green-300">
+                <div class="bg-white/20 p-3.5 rounded-full shrink-0 group-hover:scale-110 transition-transform duration-300 border-2 border-white/40">
+                    <svg class="w-10 h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl md:text-2xl font-bold tracking-wide">Antropometría</span>
+            </button>
+
+            <!-- CARD 3: Condiciones ambientales -->
+            <button onclick="openModal('modal-ambiente')" class="group relative bg-brandGreen hover:bg-brandGreenHover text-white p-5 md:p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center space-x-5 text-left w-full focus:outline-none focus:ring-4 focus:ring-green-300">
+                <div class="bg-white/20 p-3.5 rounded-full shrink-0 group-hover:scale-110 transition-transform duration-300 border-2 border-white/40">
+                    <svg class="w-10 h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </div>
+                <span class="text-xl md:text-2xl font-bold tracking-wide leading-tight">Condiciones ambientales del trabajo</span>
+            </button>
+
+            <!-- CARD 4: Normas -->
+            <button onclick="openModal('modal-normas')" class="group relative bg-brandGreen hover:bg-brandGreenHover text-white p-5 md:p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center space-x-5 text-left w-full focus:outline-none focus:ring-4 focus:ring-green-300">
+                <div class="bg-white/20 p-3.5 rounded-full shrink-0 group-hover:scale-110 transition-transform duration-300 border-2 border-white/40">
+                    <svg class="w-10 h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl md:text-2xl font-bold tracking-wide">Normas</span>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- FOOTER BUTTON -->
+    <footer class="w-full pb-6 pt-4 px-4 md:px-8 max-w-7xl mx-auto flex justify-end">
+        <button onclick="finishModule()" class="bg-brandPurple hover:bg-brandPurpleDark text-white font-bold py-2.5 px-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center space-x-3 group transform hover:scale-105">
+            <span class="text-sm md:text-base">Para finalizar</span>
+            <div class="bg-white text-brandPurple p-1.5 rounded-full group-hover:translate-x-1 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </div>
+        </button>
+    </footer>
+
+    <!-- ==================== MODALS CONTAINER ==================== -->
+
+    <!-- MODAL 1: ERGONOMÍA -->
+    <div id="modal-ergonomia" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 md:p-8 relative shadow-2xl modal-animate-in max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-ergonomia')" class="absolute top-4 right-4 bg-black text-white hover:bg-gray-800 rounded-full p-2 transition-colors focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mt-2">
+                <!-- Visual SVG Illustration (Reach Areas) -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex flex-col items-center justify-center">
+                    <svg viewBox="0 0 400 300" class="w-full h-auto max-w-sm">
+                        <!-- Background Arcs / Reach Zones -->
+                        <path d="M 50,220 A 150,150 0 0,1 350,220" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5"/>
+                        <path d="M 100,220 A 100,100 0 0,1 300,220" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+                        
+                        <!-- Shaded Arms Reach (Orange Area) -->
+                        <path d="M 200,220 L 110,160 A 100,100 0 0,1 290,160 Z" fill="#f97316" fill-opacity="0.75" />
+                        
+                        <!-- Arms & Torso representation -->
+                        <circle cx="200" cy="220" r="25" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                        <!-- Left arm -->
+                        <path d="M 190,210 L 130,130 L 120,100" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Right arm -->
+                        <path d="M 210,210 L 270,130 L 280,100" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                        
+                        <!-- Labels -->
+                        <text x="50" y="130" font-size="12" font-weight="bold" fill="#334155">Máximo</text>
+                        <line x1="60" y1="135" x2="60" y2="180" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+                        
+                        <text x="180" y="115" font-size="12" font-weight="bold" fill="#334155">Ensamble</text>
+                        <line x1="200" y1="120" x2="200" y2="155" stroke="#334155" stroke-width="1.5"/>
+
+                        <text x="315" y="130" font-size="12" font-weight="bold" fill="#334155">Normal</text>
+                        <line x1="330" y1="135" x2="330" y2="180" stroke="#334155" stroke-width="1.5"/>
+                    </svg>
+                    <span class="text-xs text-gray-500 mt-2 font-medium">Áreas del alcance de trabajo (Normal y Máximo)</span>
+                </div>
+
+                <!-- Text Content -->
+                <div class="space-y-4">
+                    <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify">
+                        La ergonomía estudia la interacción entre trabajadores y entornos laborales para diseñar estaciones de trabajo eficientes y seguras, adaptadas a las capacidades humanas. Ha evolucionado desde los estudios de Taylor y Gilbreth hasta incluir bienestar mental y satisfacción laboral, integrando fisiología, psicología, ingeniería y diseño industrial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ANTROPOMETRÍA -->
+    <div id="modal-antropometria" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 md:p-8 relative shadow-2xl modal-animate-in max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-antropometria')" class="absolute top-4 right-4 bg-black text-white hover:bg-gray-800 rounded-full p-2 transition-colors focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mt-2">
+                <!-- Visual SVG Grid (Ergonomic Postures) -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <div class="grid grid-cols-3 gap-2">
+                        <!-- Posture 1 -->
+                        <div class="border border-gray-300 p-2 rounded bg-white flex flex-col items-center">
+                            <svg class="w-16 h-20 text-gray-700" viewBox="0 0 50 60" fill="none" stroke="currentColor">
+                                <circle cx="25" cy="12" r="5" stroke-width="2"/>
+                                <path d="M25 17 v18 M25 25 h8 M25 35 l-8 15 M25 35 l8 15" stroke-width="2"/>
+                                <path d="M12 30 h20 v20" stroke="#00a82d" stroke-width="1.5" stroke-dasharray="2,2"/>
+                            </svg>
+                            <span class="text-[10px] text-gray-500 font-semibold mt-1">Altura codo</span>
+                        </div>
+                        <!-- Posture 2 -->
+                        <div class="border border-gray-300 p-2 rounded bg-white flex flex-col items-center">
+                            <svg class="w-16 h-20 text-gray-700" viewBox="0 0 50 60" fill="none" stroke="currentColor">
+                                <circle cx="25" cy="10" r="5" stroke-width="2"/>
+                                <path d="M25 15 v20 M25 22 h10 M25 35 l-5 18 M25 35 l5 18" stroke-width="2"/>
+                                <line x1="25" y1="5" x2="25" y2="53" stroke="#00a82d" stroke-width="1.5" stroke-dasharray="2,2"/>
+                            </svg>
+                            <span class="text-[10px] text-gray-500 font-semibold mt-1">Visión/Cuello</span>
+                        </div>
+                        <!-- Posture 3 -->
+                        <div class="border border-gray-300 p-2 rounded bg-white flex flex-col items-center">
+                            <svg class="w-16 h-20 text-gray-700" viewBox="0 0 50 60" fill="none" stroke="currentColor">
+                                <circle cx="25" cy="12" r="5" stroke-width="2"/>
+                                <path d="M25 17 v18 M25 25 h-10 M25 35 l-8 15" stroke-width="2"/>
+                                <path d="M10 20 h25" stroke="#e11d48" stroke-width="1.5"/>
+                            </svg>
+                            <span class="text-[10px] text-gray-500 font-semibold mt-1">Inclinación</span>
+                        </div>
+                        <!-- Posture 4 -->
+                        <div class="border border-gray-300 p-2 rounded bg-white flex flex-col items-center">
+                            <svg class="w-16 h-20 text-gray-700" viewBox="0 0 50 60" fill="none" stroke="currentColor">
+                                <circle cx="25" cy="12" r="5" stroke-width="2"/>
+                                <path d="M25 17 v18 M25 22 h12 M25 35 l10 15" stroke-width="2"/>
+                            </svg>
+                            <span class="text-[10px] text-gray-500 font-semibold mt-1">Alcance útil</span>
+                        </div>
+                        <!-- Posture 5 -->
+                        <div class="border border-gray-300 p-2 rounded bg-white flex flex-col items-center">
+                            <svg class="w-16 h-20 text-gray-700" viewBox="0 0 50 60" fill="none" stroke="currentColor">
+                                <circle cx="25" cy="12" r="5" stroke-width="2"/>
+                                <path d="M25 17 v18 M25 35 l-8 15 M25 35 l8 15" stroke-width="2"/>
+                            </svg>
+                            <span class="text-[10px] text-gray-500 font-semibold mt-1">Muslos/Silla</span>
+                        </div>
+                        <!-- Posture 6 -->
+                        <div class="border border-gray-300 p-2 rounded bg-white flex flex-col items-center">
+                            <svg class="w-16 h-20 text-gray-700" viewBox="0 0 50 60" fill="none" stroke="currentColor">
+                                <rect x="15" y="15" width="20" height="15" rx="2" stroke-width="1.5"/>
+                                <path d="M20 35 h10 M25 35 v10" stroke-width="2"/>
+                            </svg>
+                            <span class="text-[10px] text-gray-500 font-semibold mt-1">Plano trabajo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="space-y-4">
+                    <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify">
+                        La antropometría estudia las dimensiones físicas del cuerpo humano para diseñar estaciones de trabajo adaptadas a los trabajadores, minimizando esfuerzo y riesgo de lesiones. Utiliza datos sobre altura, alcance y tamaño para crear muebles y equipos ergonómicos. Considera variaciones por edad, género y cultura, garantizando inclusividad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: CONDICIONES AMBIENTALES DEL TRABAJO -->
+    <div id="modal-ambiente" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 md:p-8 relative shadow-2xl modal-animate-in max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-ambiente')" class="absolute top-4 right-4 bg-black text-white hover:bg-gray-800 rounded-full p-2 transition-colors focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mt-2">
+                <!-- Text Content (Left side 7 cols) -->
+                <div class="lg:col-span-7 space-y-4 text-gray-700 text-sm md:text-base leading-relaxed text-justify">
+                    <p>
+                        Las condiciones ambientales del trabajo, como el confort térmico, la iluminación, el ruido y la calidad del aire, son factores clave que afectan la salud y el rendimiento de los trabajadores. Un entorno de trabajo bien diseñado debe proporcionar condiciones óptimas para el desempeño de las tareas, minimizando el estrés y la fatiga.
+                    </p>
+                    <p>
+                        De una manera muy práctica se puede definir al ambiente de trabajo como las circunstancias que caracterizan el medio en donde se desempeña el trabajador. De acuerdo con esto, hay varios tipos de ambiente; el natural en donde no es intervenido por el hombre y que es susceptible de contaminación por el hombre, y el intervenido donde cuyo estado natural se ha afectado por la intervención del hombre. A su vez este puede ser libre, controlado, cerrado y artificial.
+                    </p>
+                </div>
+
+                <!-- Visual Graphic / Photo Simulation (Right side 5 cols) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-slate-100 group">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" 
+                             alt="Ambiente de trabajo ergonómico" 
+                             class="w-full h-64 md:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/600x800/00a82d/ffffff?text=Ambiente+de+Trabajo'"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 text-xs text-white bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-md">
+                            Confort & Iluminación
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: NORMAS -->
+    <div id="modal-normas" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 md:p-8 relative shadow-2xl modal-animate-in max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-normas')" class="absolute top-4 right-4 bg-black text-white hover:bg-gray-800 rounded-full p-2 transition-colors focus:outline-none z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Modal Header Title -->
+            <h3 class="text-xl md:text-2xl font-bold text-gray-800 text-center mb-6 pr-6">
+                ISO (International Organization for Standardization)
+            </h3>
+
+            <!-- 5 ISO Categories Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                
+                <!-- Category 1 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-brandGreen transition-colors">
+                    <div class="w-full h-24 mb-2 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Ergonomía" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/e2e8f0/334155?text=Ergonom%C3%ADa'"/>
+                    </div>
+                    <span class="text-xs md:text-sm font-semibold text-gray-800">Ergonomía</span>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-brandGreen transition-colors">
+                    <div class="w-full h-24 mb-2 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=80" alt="Carga mental" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/e2e8f0/334155?text=Carga+Mental'"/>
+                    </div>
+                    <span class="text-xs md:text-sm font-semibold text-gray-800">Carga mental y diseño de control</span>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-brandGreen transition-colors">
+                    <div class="w-full h-24 mb-2 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=300&q=80" alt="Seguridad y Salud" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/e2e8f0/334155?text=Seguridad'"/>
+                    </div>
+                    <span class="text-xs md:text-sm font-semibold text-gray-800">Condiciones de seguridad y salud</span>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="flex flex-col items-center text-center p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-brandGreen transition-colors">
+                    <div class="w-full h-24 mb-2 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=300&q=80" alt="Equipos de Protección" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/e2e8f0/334155?text=EPP'"/>
+                    </div>
+                    <span class="text-xs md:text-sm font-semibold text-gray-800">Equipos de protección y comisiones</span>
+                </div>
+
+                <!-- Category 5 -->
+                <div class="col-span-2 md:col-span-2 flex flex-col items-center text-center p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-brandGreen transition-colors">
+                    <div class="w-full h-24 mb-2 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=600&q=80" alt="Señalización" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x200/e2e8f0/334155?text=Se%C3%B1alizaci%C3%B3n'"/>
+                    </div>
+                    <span class="text-xs md:text-sm font-semibold text-gray-800">Señalización e identificación de riesgos</span>
+                </div>
+
+            </div>
+
+            <!-- Additional Links Section -->
+            <div class="border-t border-gray-200 pt-4 text-center">
+                <p class="text-xs md:text-sm text-gray-600 mb-4">
+                    También puedes verificar las normas de seguridad de tu país, y para mayor información puedes consultar los siguientes sitios:
+                </p>
+                <div class="flex justify-center items-center space-x-8">
+                    <a href="https://www.iso.org" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 text-gray-800 font-bold hover:text-brandGreen transition-colors group">
+                        <div class="bg-brandGreen text-white p-2 rounded-full group-hover:scale-110 transition-transform">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </div>
+                        <span>ISO</span>
+                    </a>
+
+                    <a href="https://www.gob.mx/stps" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 text-gray-800 font-bold hover:text-brandGreen transition-colors group">
+                        <div class="bg-brandGreen text-white p-2 rounded-full group-hover:scale-110 transition-transform">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </div>
+                        <span>Stps</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Open Modal Function
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+        }
+
+        // Close Modal Function
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = ''; // Restore scrolling
+            }
+        }
+
+        // Close when clicking outside of modal content
+        window.onclick = function(event) {
+            const modals = ['modal-ergonomia', 'modal-antropometria', 'modal-ambiente', 'modal-normas'];
+            modals.forEach(id => {
+                const modal = document.getElementById(id);
+                if (event.target === modal) {
+                    closeModal(id);
+                }
+            });
+        };
+
+        // Close on Pressing ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = ['modal-ergonomia', 'modal-antropometria', 'modal-ambiente', 'modal-normas'];
+                modals.forEach(id => closeModal(id));
+            }
+        });
+
+        // Finish module trigger
+        function finishModule() {
+            // Notification toast instead of alert()
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-brandPurple text-white px-6 py-3 rounded-full shadow-2xl z-50 flex items-center space-x-2 animate-bounce';
+            toast.innerHTML = '<span>¡Has finalizado el módulo interactivo con éxito!</span>';
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>

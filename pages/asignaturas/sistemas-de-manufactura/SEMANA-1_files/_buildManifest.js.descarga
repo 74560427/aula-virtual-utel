@@ -1,0 +1,205 @@
+self.__BUILD_MANIFEST = {
+  "/": [
+    "static/chunks/0xwtzfdnldc11.js"
+  ],
+  "/[username]": [
+    "static/chunks/29kue58e-fqu4.js"
+  ],
+  "/[username]/[title]": [
+    "static/chunks/1avzwffn64iq9.js"
+  ],
+  "/[username]/[title]/[slide]": [
+    "static/chunks/258mol0howu41.js"
+  ],
+  "/[username]/[title]/edit": [
+    "static/chunks/0q4mub8n_troa.js"
+  ],
+  "/[username]/analytics": [
+    "static/chunks/15tv0y6ku2xla.js"
+  ],
+  "/[username]/documents": [
+    "static/chunks/0k_doxb7723mr.js"
+  ],
+  "/[username]/favorites": [
+    "static/chunks/1t-sp2ye-aoy1.js"
+  ],
+  "/[username]/favorites/tag/[tag]": [
+    "static/chunks/1m-wya9340g10.js"
+  ],
+  "/[username]/followers": [
+    "static/chunks/3s270fkm175dn.js"
+  ],
+  "/[username]/following": [
+    "static/chunks/2efhj5hn0g6e0.js"
+  ],
+  "/[username]/infographics": [
+    "static/chunks/1q65l7a2x5h5r.js"
+  ],
+  "/[username]/insight": [
+    "static/chunks/3bzbi0j0dqv5r.js"
+  ],
+  "/[username]/my-slidespace": [
+    "static/chunks/3mjuf4-qahcgm.js"
+  ],
+  "/[username]/presentations": [
+    "static/chunks/1t6tlaautysj-.js"
+  ],
+  "/[username]/savedfiles": [
+    "static/chunks/22paxvg2lal4-.js"
+  ],
+  "/[username]/settings": [
+    "static/chunks/0gtyzguhmgf87.js"
+  ],
+  "/[username]/slideshows": [
+    "static/chunks/3s71j3g9dk9q0.js"
+  ],
+  "/[username]/slideshows/[title]": [
+    "static/chunks/3akj3vwc56nes.js"
+  ],
+  "/_error": [
+    "static/chunks/4261tub3korrd.js"
+  ],
+  "/category": [
+    "static/chunks/2c349n_6wwaxv.js"
+  ],
+  "/category/[name]": [
+    "static/chunks/0xoqt3qxg0ut0.js"
+  ],
+  "/community_guidelines": [
+    "static/chunks/06vyet_6o3hns.js"
+  ],
+  "/featured/[[...slug]]": [
+    "static/chunks/1w6skazyn311m.js"
+  ],
+  "/latest/[[...slug]]": [
+    "static/chunks/17-_-_041t04q.js"
+  ],
+  "/login": [
+    "static/chunks/17cn3xphwo2-b.js"
+  ],
+  "/login/change-password/[username]": [
+    "static/chunks/32ffgz9b013or.js"
+  ],
+  "/login/email": [
+    "static/chunks/36vhigcksqjln.js"
+  ],
+  "/login/forgot-password": [
+    "static/chunks/3da03bxgm-kta.js"
+  ],
+  "/login/linkedin-callback": [
+    "static/chunks/1rj2muwlt_es1.js"
+  ],
+  "/my-slidespace": [
+    "static/chunks/3zci4zoxy4rwr.js"
+  ],
+  "/popular/[[...slug]]": [
+    "static/chunks/22z4brayjl490.js"
+  ],
+  "/saved": [
+    "static/chunks/1-s2rgdq-rjz3.js"
+  ],
+  "/saved/[listid]": [
+    "static/chunks/2z86ioaa5xyw4.js"
+  ],
+  "/saved/[listid]/[listname]": [
+    "static/chunks/1zt8djl-im-c8.js"
+  ],
+  "/search": [
+    "static/chunks/407qa7iif_k1j.js"
+  ],
+  "/search/slideshow": [
+    "static/chunks/2i-uhua4lb6bq.js"
+  ],
+  "/secret/[secret_url]": [
+    "static/chunks/3h92lghwg4usu.js"
+  ],
+  "/secret/[secret_url]/[slide]": [
+    "static/chunks/2biglzcaqx98x.js"
+  ],
+  "/slideshow/[title]/[id]": [
+    "static/chunks/2k1lq9avx2027.js"
+  ],
+  "/slideshow/_page": [
+    "static/chunks/2e3gyi5drq2gw.js"
+  ],
+  "/slideshow/embed_code/key/[key]": [
+    "static/chunks/0hklc7t0kxgub.js"
+  ],
+  "/slideshows/[title]/[id]": [
+    "static/chunks/3d4dziyctrxn8.js"
+  ],
+  "/tag/[tag]": [
+    "static/chunks/43xfvcp3os4sf.js"
+  ],
+  "/tag_embed/[tag]": [
+    "static/chunks/21svm0h0qvcka.js"
+  ],
+  "/upload": [
+    "static/chunks/1jxdgegafrh35.js"
+  ],
+  "__rewrites": {
+    "afterFiles": [],
+    "beforeFiles": [],
+    "fallback": []
+  },
+  "sortedPages": [
+    "/",
+    "/_app",
+    "/_error",
+    "/api/change-password",
+    "/api/delete-account",
+    "/api/download-image",
+    "/api/export-data",
+    "/api/refresh-customer-service-token",
+    "/api/unblock",
+    "/api/update-contact-details",
+    "/api/update-content-defaults",
+    "/api/update-email",
+    "/api/update-email-preferences",
+    "/api/update-personal-details",
+    "/category",
+    "/category/[name]",
+    "/community_guidelines",
+    "/featured/[[...slug]]",
+    "/latest/[[...slug]]",
+    "/login",
+    "/login/change-password/[username]",
+    "/login/email",
+    "/login/forgot-password",
+    "/login/linkedin-callback",
+    "/my-slidespace",
+    "/popular/[[...slug]]",
+    "/saved",
+    "/saved/[listid]",
+    "/saved/[listid]/[listname]",
+    "/search",
+    "/search/slideshow",
+    "/secret/[secret_url]",
+    "/secret/[secret_url]/[slide]",
+    "/slideshow/_page",
+    "/slideshow/embed_code/key/[key]",
+    "/slideshow/[title]/[id]",
+    "/slideshows/[title]/[id]",
+    "/tag/[tag]",
+    "/tag_embed/[tag]",
+    "/upload",
+    "/[username]",
+    "/[username]/analytics",
+    "/[username]/documents",
+    "/[username]/favorites",
+    "/[username]/favorites/tag/[tag]",
+    "/[username]/followers",
+    "/[username]/following",
+    "/[username]/infographics",
+    "/[username]/insight",
+    "/[username]/my-slidespace",
+    "/[username]/presentations",
+    "/[username]/savedfiles",
+    "/[username]/settings",
+    "/[username]/slideshows",
+    "/[username]/slideshows/[title]",
+    "/[username]/[title]",
+    "/[username]/[title]/edit",
+    "/[username]/[title]/[slide]"
+  ]
+};self.__TURBOPACK_PAGE_BOOTSTRAP = {"/community_guidelines":{"otherChunks":["static/chunks/1pehkfeswzkne.js"],"runtimeModuleIds":[823500,879737]},"/":{"otherChunks":["static/chunks/295u1oqil6-wp.js","static/chunks/3e6wxkn8xxb6-.js","static/chunks/0jqfb6itxn50b.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,921899]},"/upload":{"otherChunks":["static/chunks/0qxfbcpc10aau.js","static/chunks/2uoa70i693kum.js","static/chunks/03f5uxjemk18o.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/2yeykijh6dzam.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,333682]},"/tag_embed/[tag]":{"otherChunks":["static/chunks/44k_-5_-71cs_.js","static/chunks/2ay7jdetm-abf.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,621638]},"/tag/[tag]":{"otherChunks":["static/chunks/3e_1mrf2qvylw.js","static/chunks/2ay7jdetm-abf.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,200427]},"/slideshows/[title]/[id]":{"otherChunks":["static/chunks/26fvzp5tiezkx.js"],"runtimeModuleIds":[823500,539049]},"/slideshow/_page":{"otherChunks":["static/chunks/3-d2w-3mkda75.js","static/chunks/2r-wsb6h34vno.js","static/chunks/373skk49pd0n-.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,121607]},"/slideshow/embed_code/key/[key]":{"otherChunks":["static/chunks/0447jf24cylo4.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0fnwh383eo95c.css"],"runtimeModuleIds":[823500,48946]},"/slideshow/[title]/[id]":{"otherChunks":["static/chunks/1l-c5k_ojo5md.js","static/chunks/2r-wsb6h34vno.js","static/chunks/373skk49pd0n-.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,3790]},"/secret/[secret_url]/[slide]":{"otherChunks":["static/chunks/3xrdytimf6k6w.js"],"runtimeModuleIds":[823500,547701]},"/secret/[secret_url]":{"otherChunks":["static/chunks/0v3nvq6q4zvez.js","static/chunks/2r-wsb6h34vno.js","static/chunks/373skk49pd0n-.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,642163]},"/search":{"otherChunks":["static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css","static/chunks/0vmbc2htzt7q_.js","static/chunks/05sh3wc8xkm4e.js","static/chunks/1bncq6jd97ojd.js"],"runtimeModuleIds":[823500,634186]},"/search/slideshow":{"otherChunks":["static/chunks/3-yle1_l_nwzk.js"],"runtimeModuleIds":[823500,182836]},"/saved":{"otherChunks":["static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css","static/chunks/1h-idgurjitl-.js","static/chunks/2-a2u_0p6o53r.js","static/chunks/1sc7l63ag-ipt.js"],"runtimeModuleIds":[823500,153473]},"/saved/[listid]":{"otherChunks":["static/chunks/2m83mwunk5dgp.js"],"runtimeModuleIds":[823500,571585]},"/saved/[listid]/[listname]":{"otherChunks":["static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css","static/chunks/0gcljo0q60s8j.js","static/chunks/06knz16n9cbqe.js"],"runtimeModuleIds":[823500,483814]},"/popular/[[...slug]]":{"otherChunks":["static/chunks/1rh45uei9cmky.js"],"runtimeModuleIds":[823500,100053]},"/my-slidespace":{"otherChunks":["static/chunks/2hdeb5sryrbuz.js"],"runtimeModuleIds":[823500,228463]},"/login":{"otherChunks":["static/chunks/40ayeji86dskk.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/1v4mhvl8p_h11.css"],"runtimeModuleIds":[823500,639709]},"/login/linkedin-callback":{"otherChunks":["static/chunks/1fi5dxeynu0zv.js"],"runtimeModuleIds":[823500,258079]},"/login/forgot-password":{"otherChunks":["static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css","static/chunks/2od2bids_cho5.js","static/chunks/0mq94-_gv3swy.js"],"runtimeModuleIds":[823500,133811]},"/login/email":{"otherChunks":["static/chunks/06f-evx0fh3cn.js","static/chunks/0e5e0jwsvaxlw.js","static/chunks/0185s3yuw-9c2.css","static/chunks/2kh-bu2nzcvt8.css"],"runtimeModuleIds":[823500,597607]},"/login/change-password/[username]":{"otherChunks":["static/chunks/1vm7nj2rdnb1r.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,229614]},"/latest/[[...slug]]":{"otherChunks":["static/chunks/1shz8w-nm0v_-.js"],"runtimeModuleIds":[823500,309800]},"/featured/[[...slug]]":{"otherChunks":["static/chunks/1gq4_apmisiy9.js"],"runtimeModuleIds":[823500,873741]},"/category/[name]":{"otherChunks":["static/chunks/3_52ezezyqp0k.js","static/chunks/07tw0y8aml46l.js","static/chunks/42prg1e19sesi.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,675034]},"/category":{"otherChunks":["static/chunks/0mekv9hf2bp6a.js"],"runtimeModuleIds":[823500,767707]},"/[username]":{"otherChunks":["static/chunks/3i5bk35opy31q.js","static/chunks/0o-a3wv3rwq64.js","static/chunks/1tdgt1t5vxvz6.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,174469]},"/[username]/slideshows/[title]":{"otherChunks":["static/chunks/3ivls3bdhf4k6.js","static/chunks/17fl2nxgnytr7.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,454816]},"/[username]/slideshows":{"otherChunks":["static/chunks/2irx1rr9os8kc.js","static/chunks/3je48f2fn4tix.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0b73p28r3n4e1.css"],"runtimeModuleIds":[823500,291755]},"/[username]/settings":{"otherChunks":["static/chunks/2_qhf66xgcdiz.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/3q-i6iy_4ebxk.css"],"runtimeModuleIds":[823500,54793]},"/[username]/savedfiles":{"otherChunks":["static/chunks/2eutu8nc2_q_l.js"],"runtimeModuleIds":[823500,900085]},"/[username]/presentations":{"otherChunks":["static/chunks/0c3jxmhvok17d.js"],"runtimeModuleIds":[823500,450326]},"/[username]/my-slidespace":{"otherChunks":["static/chunks/2b5sfh2im0hvi.js"],"runtimeModuleIds":[823500,827256]},"/[username]/insight":{"otherChunks":["static/chunks/2hd8q9ca6yawn.js"],"runtimeModuleIds":[823500,228750]},"/[username]/infographics":{"otherChunks":["static/chunks/0l2ffu8ut426e.js"],"runtimeModuleIds":[823500,8769]},"/[username]/following":{"otherChunks":["static/chunks/212_ufw9kioz6.js"],"runtimeModuleIds":[823500,971368]},"/[username]/followers":{"otherChunks":["static/chunks/13x8yaam9xq-0.js"],"runtimeModuleIds":[823500,926173]},"/[username]/favorites":{"otherChunks":["static/chunks/08rbyc4nbwnf-.js"],"runtimeModuleIds":[823500,143132]},"/[username]/favorites/tag/[tag]":{"otherChunks":["static/chunks/1may7qyh_bdt9.js"],"runtimeModuleIds":[823500,701957]},"/[username]/documents":{"otherChunks":["static/chunks/2-2r-rbz_h_y8.js"],"runtimeModuleIds":[823500,80619]},"/[username]/analytics":{"otherChunks":["static/chunks/2kh-bu2nzcvt8.css","static/chunks/0-z2u4yz222c5.css","static/chunks/0185s3yuw-9c2.css","static/chunks/14d9c4vs8lzyv.js","static/chunks/079zhkf6xek_2.js"],"runtimeModuleIds":[823500,249124]},"/[username]/[title]/[slide]":{"otherChunks":["static/chunks/0xn331xjt058o.js"],"runtimeModuleIds":[823500,917038]},"/[username]/[title]/edit":{"otherChunks":["static/chunks/2y28dvzq4n7o3.js"],"runtimeModuleIds":[823500,470543]},"/[username]/[title]":{"otherChunks":["static/chunks/1_rywvd-lnayl.js","static/chunks/2r-wsb6h34vno.js","static/chunks/373skk49pd0n-.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/0185s3yuw-9c2.css"],"runtimeModuleIds":[823500,670159]},"/_app":{"otherChunks":["static/chunks/2kitjn-jbu6fc.js","static/chunks/28u8761t018xu.js","static/chunks/3bue0x4ifs0ym.js","static/chunks/2hb0fldr15y25.js","static/chunks/1d8pq9up2ntjj.js","static/chunks/07ibck6klxv5y.js","static/chunks/14sawomq1rccx.js","static/chunks/0y0v-dzdjzngf.js","static/chunks/1s_thhvorz2wi.js","static/chunks/2nmgkcoxva6is.js","static/chunks/0t3lg_o_dlstg.js","static/chunks/0wzzhx0qtywqd.js","static/chunks/3mwhqsc0fjs1g.js","static/chunks/312xz50jbrqw1.js","static/chunks/2kh-bu2nzcvt8.css","static/chunks/2u09r0pju_n8c.css","static/chunks/0185s3yuw-9c2.css","static/chunks/2wc8ml6w1epaq.css"],"runtimeModuleIds":[823500,756703]},"/_error":{"otherChunks":["static/chunks/3jcfkjx_ilpw5.js"],"runtimeModuleIds":[823500,795702]}};self.__TURBOPACK_CHUNK_LOADING_GLOBAL = "TURBOPACK";self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB()

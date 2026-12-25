@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Class | Planeación y control de la producción</title>
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
+        .player-layout { display: flex; gap: 20px; max-width: 1500px; margin: 20px auto; padding: 0 20px; flex-wrap: wrap; align-items: flex-start; }
+        .video-container { flex: 2.5; min-width: 650px; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .video-wrapper { width: 100%; height: 680px; position: relative; background: #000; }
+        .video-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
+        .transcript-container { flex: 1; min-width: 340px; background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; display: flex; flex-direction: column; height: 680px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .tab-header { display: flex; border-bottom: 1px solid #e0e0e0; background-color: #fafafa; padding: 14px 16px; align-items: center; justify-content: space-between; }
+        .tab-title { font-size: 0.95rem; font-weight: 700; color: #008a00; margin: 0; display: flex; align-items: center; gap: 8px; }
+        .search-box { padding: 12px; border-bottom: 1px solid #eee; }
+        .search-input { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 20px; font-size: 0.85rem; outline: none; box-sizing: border-box; }
+        .content-panel { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+        .panel-item { padding: 12px; border-radius: 6px; font-size: 0.88rem; color: #444; line-height: 1.5; cursor: pointer; transition: background 0.2s ease; border-left: 3px solid transparent; background: #fafafa; }
+        .panel-item:hover { background-color: #f0f7f0; }
+        .panel-item.active { background-color: #e8f5e9; border-left-color: #008a00; color: #1b5e20; font-weight: 500; }
+        .timestamp { font-size: 0.75rem; color: #008a00; font-weight: 700; margin-bottom: 4px; display: block; }
+        .chat-user { font-weight: 700; color: #222; display: block; margin-bottom: 2px; }
+        .resume-btn { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); background-color: #1976d2; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); display: none; z-index: 10; }
+    </style>
+</head>
+<body>
+    <header style="background: #ffffff; border-bottom: 1px solid #e0e0e0; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <a href="listaopenclass.html" style="color: #008a00; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
+                <i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> Volver a Planeación y control de la producción
+            </a>
+            <h1 id="class-title" style="font-size: 1.25rem; font-weight: 700; color: #222; margin: 8px 0 0 0;">
+                Cargando clase...
+            </h1>
+        </div>
+        <a id="download-link" href="#" target="_blank" style="color: #666; font-size: 0.85rem; text-decoration: none;">
+            <i class="fa-solid fa-download"></i> Descargar video
+        </a>
+    </header>
+
+    <main class="player-layout">
+        <section class="video-container">
+            <div class="video-wrapper">
+                <iframe id="video-iframe" src="" allow="autoplay" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <aside class="transcript-container">
+            <div class="tab-header">
+                <h2 class="tab-title"><i class="fa-regular fa-comments"></i> Mensajes de chat</h2>
+                <a id="chat-drive-link" href="#" target="_blank" style="font-size: 0.78rem; color: #008a00; text-decoration: none; font-weight: 600; display: none;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver chat .txt
+                </a>
+            </div>
+            <div class="search-box">
+                <input type="text" class="search-input" id="search-input" placeholder="Buscar en el chat..." oninput="filterContent(this.value)">
+            </div>
+            <div class="content-panel" id="chat-panel" onscroll="handleManualScroll()"></div>
+            <button class="resume-btn" id="resume-btn" onclick="resumeAutoScroll()">
+                <i class="fa-solid fa-arrow-up"></i> Reanudar desplazamiento auto
+            </button>
+        </aside>
+    </main>
+
+    <script>
+        const CLASES = {
+            "42":  { titulo: "Semana 7 - Open class de recuperación Semana 3 y 4", videoId: "1Gx5sraYaCkARMW3mgu2lSinwy09VZjys", chatId: "18H3PB-Bg3WufMG4EGvbxn2NIPGd956Z1", chat: [] },
+            "41":  { titulo: "Semana 7 - RECUPERACION SEMANA 3 Y 4", videoId: "1bX8RYx_6ahHMRPKcITFUJ6y2k2H-bPAB", chatId: null, chat: [] },
+            "40":  { titulo: "Semana 7 - Taller de recuperación académica - Semana 7", videoId: "15DagIt8k4_IhI5Vd0-ijVPOdU-yVOR98", chatId: "14T-yb3DbjdziZjhpOROPseKL6PaDAqDS", chat: [] },
+            "39":  { titulo: "Semana 7 - Taller de recuperación académica - Semana 7", videoId: "1PfyiY9ehlqkTMkuDa0z8STGOFe04zWMp", chatId: "1bpfMfBbFY56Ir7BVvQi8FDVA6EJ810pe", chat: [] },
+            "38":  { titulo: "Semana 7 - TOC - Recuperación semana 3 y 4", videoId: "17v9DNzrowXZnmZLYa7VEnxfWxKVpfzX6", chatId: null, chat: [] },
+            "37":  { titulo: "Semana 6 - Kanban y Gemba Kaisen 2da parte", videoId: "1SfosjvtKfHb600zAeMjalSj2BVoWlDei", chatId: "1rM4xXdvpi8RwVDOvWwwF07wokDjd9w56", chat: [] },
+            "36":  { titulo: "Semana 6", videoId: "16nWmk2WtfDgXIku5UabHft6O53eg2Noj", chatId: "1BmBm92BKqksls4ZjQ9CYlrtSjbs-5o4J", chat: [] },
+            "35":  { titulo: "Semana 5", videoId: "1EWbEy5b-HQVOlaZJYFZopSxW_p3nMNlC", chatId: "1aHG6fnLex5hW2VKYzK0grcOhegl1rPjO", chat: [] },
+            "33":  { titulo: "Semana 6 - 5S", videoId: "130C9m0WRCy_Weyd6nbw61kXAfaeUqFS2", chatId: "1ehCxByYmWYM_i2CEfPRtz9EHJOLoub2s", chat: [] },
+            "32":  { titulo: "Semana 6", videoId: "1Vj8OV5Vbvd2h9ZjeBze0DCVhzx4tr6Cc", chatId: null, chat: [] },
+            "31":  { titulo: "Semana 6 - Kaizen 5s", videoId: "1S-641q8QPeqX72xOzbEZALgUQLCtTwSW", chatId: "1LpiaGLAyh1JK29zMImSdqeE02zqAfJgo", chat: [] },
+            "30":  { titulo: "Semana 6 - Taller de recuperacion academica - Semana 6", videoId: "1Kn73wjRe453p_DutGv4ejCu17aiK5Cdp", chatId: "1UCytiSLosAyzVyVT-UOK28eXreJS0xyX", chat: [] },
+            "29":  { titulo: "Kanban y Gemba Kaisen 1era parte - Semana 5", videoId: "15vTV1GeBV1UBx3uobuy9f9uW1TCl3eBw", chatId: null, chat: [] },
+            "28":  { titulo: "Semana 4", videoId: "14iEHR8O5XgeGkIHAsjhjCPeJdk948iWO", chatId: "127Fh1KqBczBwup9awrx11-HguA4soWgk", chat: [] },
+            "27":  { titulo: "Semana 5", videoId: "1H5XvpDZMTOxHZBwc4ryK_mBBFMPAeBFJ", chatId: "1MaJueMF36meSPNeC2TtZHWf-7Zt9purV", chat: [] },
+            "26b": { titulo: "Sistema de producción Kanban", videoId: "1j2iY0HPA5u6cDS8j2ZcHYnXrWkfbMMpZ", chatId: "1MAptNdwnk9RKO2VsMPMMK9ixAxvIKcUT", chat: [] },
+            "26":  { titulo: "Kanban", videoId: "1LS-z7vA6FDbeG01bTaNLXRyCOCrWCooJ", chatId: null, chat: [] },
+            "25":  { titulo: "Taller de recuperación académica - Semana 5", videoId: "1ZZscZKBlI_pG0-3BTBVXzkchi7Fvn3Ok", chatId: "1Tiki55ibpNHI83QYDO9mcFCrDaoYOfxo", chat: [] },
+            "24":  { titulo: "Sistemas de Calidad 2da Parte - Semana 4", videoId: "1pi3dZw2pmxerwRYO5Pv-nsMZAtJ9yv1y", chatId: "1YwaugpeOstNiOM53X6vUyq9T6ZDco2lh", chat: [] },
+            "23":  { titulo: "Sistemas de calidad II", videoId: "1w65cPXoqVKgYrRCMu5z6MfxYUoXZ1vYi", chatId: null, chat: [] },
+            "22":  { titulo: "Sistemas de calidad", videoId: "1wflaG2P48_Tdn0l8eZ_UlglAILDXjYat", chatId: "1mUDohzOMFxvwA6jexLn7Y2ObTReJH_Wj", chat: [] },
+            "21":  { titulo: "Seis Sigma", videoId: "1lHIxoFVpr7C-U99WnCG45qhCHToqUQDa", chatId: "1kUHPvRRb9nfeyLeH7VWISwSsGZrPKtnL", chat: [] },
+            "20":  { titulo: "Taller Mentes curiosas - Semana 4", videoId: "17zewB154bKs7haI0n_FS-DjwUnkpzEzu", chatId: "14knI-O7Qbg7L_XmA88AL-YsXZ8LEjXrr", chat: [] },
+            "19":  { titulo: "Unidad 2 - Sistemas de calidad Parte 1", videoId: "12seenRmKXH6d3fLwE_HZ_ajDtGJaTNcb", chatId: "1m5smwndsN-nmsu7qIJCsvkMhA__dtKxn", chat: [] },
+            "18":  { titulo: "Sistemas de Calidad 1ra Parte - Semana 3", videoId: "1LeqD5NIHmg7FFmrCSNAhUIPgXTwsidd4", chatId: "1SA15NgPFbCJaWc4zdJ3sMY-decVBrgtF", chat: [] },
+            "17":  { titulo: "Semana 2", videoId: "1clj3gEg_W4--Jawus2vh7of7_6i2WPgQ", chatId: "1JxFT-isTRcmSS2unfXNAq8mlXQSWJsNu", chat: [] },
+            "16":  { titulo: "Sistemas de Calidad I", videoId: "1vF4nOmkCNtILTU4HJQIDgb-_h_AG6ZYo", chatId: "1H2nrrdkYJ_gm6KCONcoeeEQGFR9myhNa", chat: [] },
+            "15":  { titulo: "ISO9000", videoId: "131ar0KzdXkCpfJS3fKHJBcq94BXFhMl2", chatId: "15hx-MVAa_9Qd5tvIWMJ6JyzzcXqgXfEO", chat: [] },
+            "14":  { titulo: "Taller de apoyo académico - Semana 3", videoId: "1OkR2bUF0tgtFSiPMXEArrBuxbtXT9aCG", chatId: "1o81ma-ZmTpWdQ3ft06T2gx-oG8IQylIQ", chat: [] },
+            "13":  { titulo: "Sistemas de Calidad 2", videoId: "1iE2M6LTTMyMOS_mAsQeQj0481UQasSnD", chatId: "1G50do6Qst8UBoqfjUbffUBesRgYPjGAa", chat: [] },
+            "12":  { titulo: "Tecnologia de la Produccion", videoId: "17YXLAg2NDx_5gY-WT3gXd8a-dvD03Me8", chatId: "1xKKBHRO9RWox76UC4KK6A6pvTCvXm_V5", chat: [] },
+            "11":  { titulo: "Tecnología de la producción II", videoId: "1cOJ0bp8xXu8IOuBzPF-1FHY3Y0OC7sFf", chatId: "1kPmlGfojtNnaLFOqh9-96PACISjwvFXJ", chat: [] },
+            "9":   { titulo: "Tecnología de producción II", videoId: "1JLjasppQ1c_N1haBKgVWqklsUr-omu_j", chatId: "1_x6e5IdL9I9Ge55Oxg1oJnU8Spqf1brK", chat: [] },
+            "8":   { titulo: "Taller Mentes curiosas - Semana 2", videoId: "1ScE2HujG0nFnXo0u0At2IBa7O7InDUYB", chatId: "18Q1oB5qeVKqvooGu48Py7tVohAfC3O3Q", chat: [] },
+            "7":   { titulo: "Diseño de Procesos", videoId: "1skmUqmh6Ii_Tn-Dx0PbVU4kYENFiU--w", chatId: null, chat: [] },
+            "6":   { titulo: "Semana 1", videoId: "1iEECJo9CTqy0IubGePOMy8c0hBg7wXJu", chatId: "1uTarLhPQnm2WkUyRyMeEC1Du-I1guRcm", chat: [] },
+            "5":   { titulo: "Tecnología de la Producción 1ra parte - Semana 1", videoId: "1APAKk7SPL3IxpRbPHdb0ckSlMnfFIIBc", chatId: "1lD_e_Pxem7mtK1LcbCj6hA4ItTaZjrTL", chat: [] },
+            "4":   { titulo: "Bienvendo a tu curso", videoId: "1d3-btysr-7476W6C2JtMNcKNKpY4_ha4", chatId: "11qofQg0pJEv7l6UvdgHgPyQPGdhH3up0", chat: [] },
+            "3":   { titulo: "Tecnología de la producción", videoId: "1-hE3fbcrbpAbA8rG0q1Rh5NxoUe3xTeb", chatId: "1NBkpEcZdofb_GqlPT8Axv4Zu27BxGrTx", chat: [] },
+            "2":   { titulo: "Taller de apoyo académico - Semana 1", videoId: "1Xa3qCZQIZciSifVxfRehQODu8Fu7HYt1", chatId: "1dkynVrryDHfJ9GQm-ZzKfDJW9Yt9nt4h", chat: [] },
+            "1":   { titulo: "Tecnología de producción", videoId: "1vvdP0km9McBSGHnS3tTSyGmRefcECQsF", chatId: "1joTbAWBL3pKIARjBuutQbYCMywSoMusD", chat: [] }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const claseId = params.get('clase');
+        const clase = CLASES[claseId];
+
+        const titleEl = document.getElementById('class-title');
+        const iframeEl = document.getElementById('video-iframe');
+        const downloadEl = document.getElementById('download-link');
+        const chatPanel = document.getElementById('chat-panel');
+        const chatDriveLink = document.getElementById('chat-drive-link');
+
+        if (!clase) {
+            titleEl.textContent = "Clase no encontrada";
+            downloadEl.style.display = "none";
+            chatPanel.innerHTML = `<div class="panel-item">No se encontró la clase solicitada. Vuelve a la lista e inténtalo de nuevo.</div>`;
+        } else {
+            document.title = `${clase.titulo} | Open Class`;
+            titleEl.textContent = clase.titulo;
+            iframeEl.src = `https://drive.google.com/file/d/${clase.videoId}/preview`;
+            downloadEl.href = `https://drive.google.com/file/d/${clase.videoId}/view?usp=sharing`;
+
+            if (clase.chatId) {
+                chatDriveLink.href = `https://drive.google.com/file/d/${clase.chatId}/view?usp=sharing`;
+                chatDriveLink.style.display = "inline-flex";
+            }
+
+            if (clase.chat.length > 0) {
+                chatPanel.innerHTML = clase.chat.map((msg, i) => `
+                    <div class="panel-item ${i === 0 ? 'active' : ''}" onclick="selectItem(this)">
+                        <span class="timestamp">${msg.time}</span>
+                        <span class="chat-user">${msg.user}:</span>
+                        ${msg.text}
+                    </div>
+                `).join('');
+            } else if (clase.chatId) {
+                chatPanel.innerHTML = `<div class="panel-item">Esta sesión tiene archivo de chat en Drive. Puedes abrirlo con el enlace <strong>Ver chat .txt</strong> de arriba o pegar sus mensajes en <code>CLASES["${claseId}"].chat</code>.</div>`;
+            } else {
+                chatPanel.innerHTML = `<div class="panel-item">No hay mensajes de chat registrados para esta sesión.</div>`;
+            }
+        }
+
+        let isAutoScrollPaused = false;
+        const resumeBtn = document.getElementById('resume-btn');
+        function handleManualScroll() { isAutoScrollPaused = true; resumeBtn.style.display = 'block'; }
+        function resumeAutoScroll() {
+            isAutoScrollPaused = false; resumeBtn.style.display = 'none';
+            const activeItem = chatPanel.querySelector('.panel-item.active');
+            if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function selectItem(element) {
+            document.querySelectorAll('.panel-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            if (!isAutoScrollPaused) element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function filterContent(query) {
+            const items = document.querySelectorAll('.panel-item');
+            const term = query.toLowerCase();
+            items.forEach(item => item.style.display = item.textContent.toLowerCase().includes(term) ? 'block' : 'none');
+        }
+    </script>
+</body>
+</html>

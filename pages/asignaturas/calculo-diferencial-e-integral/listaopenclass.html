@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo diferencial e integral - Open Class</title>
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 30px; }
+        .main-container { max-width: 1200px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div style="margin-bottom: 25px;">
+        <a href="../../../index.html" style="color: #008a00; text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 15px;">
+            <i class="fa-solid fa-arrow-left"></i> Volver a Mis Open Class
+        </a>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1 style="font-size: 1.8rem; color: #008a00; font-weight: 700; margin-bottom: 5px;">Cálculo diferencial e integral</h1>
+                <p style="font-size: 0.95rem; color: #666; margin: 0;">Grabaciones disponibles para esta asignatura</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <label for="filter-order-select" style="font-size: 0.85rem; font-weight: 600; color: #444;">Ordenar / Filtrar por:</label>
+                <select id="filter-order-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; outline: none; cursor: pointer; background-color: #fff;">
+                    <option value="recientes">Más recientes primero</option>
+                    <option value="antiguos">Más antiguos primero</option>
+                    <option value="maestro">Profesor / Maestro</option>
+                </select>
+                <select id="filter-teacher-select" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.85rem; outline: none; cursor: pointer; background-color: #fff; display: none;">
+                    <option value="todos">Todos los profesores</option>
+                    <option value="Prof. Erika Enedina Martinez Montejo">Prof. Erika Enedina Martinez Montejo</option>
+                    <option value="Prof. Eduardo Vazquez Contreras">Prof. Eduardo Vazquez Contreras</option>
+                    <option value="Prof. Shurabe Cora Lilia Guido Aguilar">Prof. Shurabe Cora Lilia Guido Aguilar</option>
+                    <option value="Prof. Rafael Castillo Martinez">Prof. Rafael Castillo Martinez</option>
+                    <option value="Prof. Arturo Enrique Gil Garcia">Prof. Arturo Enrique Gil Garcia</option>
+                    <option value="Prof. Blanca Elia Torres Ceja">Prof. Blanca Elia Torres Ceja</option>
+                    <option value="Prof. Carlos Omar De La Rosa Delfin">Prof. Carlos Omar De La Rosa Delfin</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="openclass-list" id="openclass-container" style="display: flex; flex-direction: column; gap: 15px;">
+
+        <!-- #51 -->
+        <article class="card session-card" data-date="2026-10-26" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Limites y continuidad</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 26 de octubre 5:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=51" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #50 -->
+        <article class="card session-card" data-date="2026-10-26" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Limites</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 26 de octubre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=50" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #49 -->
+        <article class="card session-card" data-date="2026-10-26" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Bienvenido a tu curso</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 26 de octubre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=49" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #48 -->
+        <article class="card session-card" data-date="2026-10-27" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Bienvenido a tu curso</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 27 de octubre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=48" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #47 -->
+        <article class="card session-card" data-date="2026-10-28" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 28 de octubre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=47" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #46 -->
+        <article class="card session-card" data-date="2026-10-29" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Bienvenidos - Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 29 de octubre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=46" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #45 -->
+        <article class="card session-card" data-date="2026-10-29" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de apoyo academico - Semana 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 29 de octubre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=45" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #44 -->
+        <article class="card session-card" data-date="2026-11-02" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 2 - Derivadas</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 02 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=44" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #43 -->
+        <article class="card session-card" data-date="2026-11-03" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Derivadas 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 03 de noviembre 9:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=43" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #42 -->
+        <article class="card session-card" data-date="2026-11-03" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: DERIVADAS I</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 03 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=42" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #41 -->
+        <article class="card session-card" data-date="2026-11-03" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 2 - Derivadas 1ra parte</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 03 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=41" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #40 -->
+        <article class="card session-card" data-date="2026-11-04" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 2 - Derivadas parte 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 04 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=40" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #39 -->
+        <article class="card session-card" data-date="2026-11-05" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Derivadas</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 05 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=39" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+        <!-- #38 -->
+        <article class="card session-card" data-date="2026-11-05" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller Mentes curiosas - Semana 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 05 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=38" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #37 -->
+        <article class="card session-card" data-date="2026-11-09" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Derivadas II</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 09 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=37" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #36 -->
+        <article class="card session-card" data-date="2026-11-09" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 3 - Derivadas parte 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 09 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=36" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #35 -->
+        <article class="card session-card" data-date="2026-11-10" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 3 - Derivadas 2da parte</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 10 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=35" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #34 -->
+        <article class="card session-card" data-date="2026-11-11" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Derivadas 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 11 de noviembre 9:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=34" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #33 -->
+        <article class="card session-card" data-date="2026-11-11" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 3 - Derivadas parte 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 11 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=33" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #32 -->
+        <article class="card session-card" data-date="2026-11-12" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Derivadas 2</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 12 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=32" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #31 -->
+        <article class="card session-card" data-date="2026-11-14" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de apoyo academico - Semana 3</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Sábado 14 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=31" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #30 -->
+        <article class="card session-card" data-date="2026-11-16" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 4 - Maximos minimos y optimizacion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 16 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=30" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #29 -->
+        <article class="card session-card" data-date="2026-11-16" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Maximos y Minimos y problemas de optimizacion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 16 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=29" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #28 -->
+        <article class="card session-card" data-date="2026-11-17" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 4 - Maximos minimos y problemas de optimizacion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 17 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=28" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #27 -->
+        <article class="card session-card" data-date="2026-11-18" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Maximos y minimos Problemas de optimizacion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 18 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=27" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+        <!-- #26 -->
+        <article class="card session-card" data-date="2026-11-18" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 4 - Maximos minimos y problemas de optimizacion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 18 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=26" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #25 -->
+        <article class="card session-card" data-date="2026-11-19" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Maximos y minimos</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 19 de noviembre 9:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=25" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #24 -->
+        <article class="card session-card" data-date="2026-11-19" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller Mentes curiosas - Semana 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 19 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=24" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #23 -->
+        <article class="card session-card" data-date="2026-11-23" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: La Integral</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 23 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=23" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #22 -->
+        <article class="card session-card" data-date="2026-11-23" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 5 - La integral</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 23 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=22" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #21 -->
+        <article class="card session-card" data-date="2026-11-24" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 5 - La integral</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 24 de noviembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=21" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #20 -->
+        <article class="card session-card" data-date="2026-11-25" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 5 - La integral</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 25 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=20" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #19 -->
+        <article class="card session-card" data-date="2026-11-26" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: La Integral</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 26 de noviembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=19" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #18 -->
+        <article class="card session-card" data-date="2026-11-26" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Taller de recuperacion academica - Semana 5 - Clase 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 26 de noviembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=18" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #17 -->
+        <article class="card session-card" data-date="2026-11-27" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: La integral</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 27 de noviembre 9:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=17" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #16 -->
+        <article class="card session-card" data-date="2026-11-30" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Metodos de integracion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 30 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=16" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #15 -->
+        <article class="card session-card" data-date="2026-11-30" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Metodos de Integracion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Lunes 30 de noviembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=15" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #14 -->
+        <article class="card session-card" data-date="2026-12-01" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Semana 6 - Metodos de integracion 1ra parte</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 01 de diciembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=14" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+        <!-- #13 -->
+        <article class="card session-card" data-date="2026-12-02" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Semana 6 - Metodos de integracion parte 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 02 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=13" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #12 -->
+        <article class="card session-card" data-date="2026-12-03" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Metodos de integracion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 03 de diciembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=12" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #11 -->
+        <article class="card session-card" data-date="2026-12-03" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Taller de recuperacion academica - Semana 6 - Clase 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 03 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=11" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #10 -->
+        <article class="card session-card" data-date="2026-12-04" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 6 - Metodos de integracion</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 04 de diciembre 9:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=10" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #8 -->
+        <article class="card session-card" data-date="2026-12-08" data-teacher="Prof. Shurabe Cora Lilia Guido Aguilar" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Recuperacion semana 5 y 6</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 08 de diciembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Shurabe Cora Lilia Guido Aguilar</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=8" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #7 -->
+        <article class="card session-card" data-date="2026-12-08" data-teacher="Prof. Rafael Castillo Martinez" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Recuperacion semana 3 y 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Martes 08 de diciembre 8:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Rafael Castillo Martinez</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=7" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #5 -->
+        <article class="card session-card" data-date="2026-12-09" data-teacher="Prof. Erika Enedina Martinez Montejo" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 09 de diciembre 6:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Erika Enedina Martinez Montejo</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=5" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #4 -->
+        <article class="card session-card" data-date="2026-12-09" data-teacher="Prof. Arturo Enrique Gil Garcia" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Open class de recuperacion Semanas 3 y 4</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Miércoles 09 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Arturo Enrique Gil Garcia</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=4" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #3 -->
+        <article class="card session-card" data-date="2026-12-10" data-teacher="Prof. Carlos Omar De La Rosa Delfin" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Taller de recuperacion academica - Semana 7 - Clase 1</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Jueves 10 de diciembre 7:00 PM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Carlos Omar De La Rosa Delfin</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=3" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #2 -->
+        <article class="card session-card" data-date="2026-12-11" data-teacher="Prof. Blanca Elia Torres Ceja" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 11 de diciembre 8:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Blanca Elia Torres Ceja</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=2" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+        <!-- #1 -->
+        <article class="card session-card" data-date="2026-12-11" data-teacher="Prof. Eduardo Vazquez Contreras" style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; min-width: 280px;">
+                <h2 style="font-size: 1.2rem; font-weight: 700; color: #222; margin-bottom: 8px;">Cálculo diferencial e integral</h2>
+                <h3 style="font-size: 1rem; font-weight: 600; color: #008a00; margin-bottom: 15px;">Clase: Semana 7 - Recuperacion 3</h3>
+                <p style="font-size: 0.85rem; color: #555; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-regular fa-calendar" style="color: #008a00;"></i> Viernes 11 de diciembre 9:00 AM
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 42px; height: 42px; border-radius: 50%; background-color: #4caf50; display: flex; align-items: center; justify-content: center; color: #fff;"><i class="fa-solid fa-user"></i></div>
+                    <div><strong style="display: block; font-size: 0.9rem; color: #222;">Prof. Eduardo Vazquez Contreras</strong></div>
+                </div>
+                <a href="openclass-player.html?clase=1" style="background-color: #008a00; color: #ffffff; font-weight: bold; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-circle-play"></i> Ver clase
+                </a>
+            </div>
+        </article>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'filter-order-select') {
+            var val = e.target.value;
+            var teacherSelect = document.getElementById('filter-teacher-select');
+            var container = document.getElementById('openclass-container');
+            if (!container) return;
+            var cards = Array.from(container.getElementsByClassName('session-card'));
+
+            if (val === 'maestro') {
+                if (teacherSelect) {
+                    teacherSelect.style.display = 'inline-block';
+                    filterCardsByTeacher(teacherSelect.value, cards);
+                }
+            } else {
+                if (teacherSelect) teacherSelect.style.display = 'none';
+                cards.forEach(function(c) { c.style.display = 'flex'; });
+
+                cards.sort(function(a, b) {
+                    var dA = new Date(a.getAttribute('data-date'));
+                    var dB = new Date(b.getAttribute('data-date'));
+                    return val === 'recientes' ? dB - dA : dA - dB;
+                });
+
+                cards.forEach(function(c) { container.appendChild(c); });
+            }
+        }
+
+        if (e.target && e.target.id === 'filter-teacher-select') {
+            var container = document.getElementById('openclass-container');
+            if (!container) return;
+            var cards = Array.from(container.getElementsByClassName('session-card'));
+            filterCardsByTeacher(e.target.value, cards);
+        }
+    });
+
+    function filterCardsByTeacher(teacherName, cards) {
+        cards.forEach(function(c) {
+            var t = c.getAttribute('data-teacher');
+            c.style.display = (teacherName === 'todos' || t === teacherName) ? 'flex' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>
+```[cite: 8]
+
+Cuando termines de unir los 4 bloques, avísame y te paso el `openclass-player.html` limpio.

@@ -1,0 +1,208 @@
+@font-face {
+  font-family: 'utel-icon';
+  src:  url('../fonts/utel-icon.eot?jj8vy9');
+  src:  url('../fonts/utel-icon.eot?jj8vy9#iefix') format('embedded-opentype'),
+    url('../fonts/utel-icon.ttf?jj8vy9') format('truetype'),
+    url('../fonts/utel-icon.woff?jj8vy9') format('woff'),
+    url('../fonts/utel-icon.svg?jj8vy9#utel-icon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+i.utel-icon,
+i[class*="utel-icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'utel-icon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.utel-icon-utelSintesis:before {
+  content: "\e917";
+}
+.utel-icon-utelio:before {
+  content: "\e915";
+}
+.utel-icon-utelio3d:before {
+  content: "\e916";
+}
+.utel-icon-newsFeed:before {
+  content: "\e90d";
+}
+.utel-icon-materias:before {
+  content: "\e90a";
+}
+.utel-icon-libros:before {
+  content: "\e907";
+}
+.utel-icon-perfilMedalla:before {
+  content: "\e90e";
+}
+.utel-icon-usuario:before {
+  content: "\e914";
+}
+.utel-icon-podiumStars:before {
+  content: "\e910";
+}
+.utel-icon-podium:before {
+  content: "\e90f";
+}
+.utel-icon-trofeo:before {
+  content: "\e913";
+}
+.utel-icon-avisos:before {
+  content: "\e900";
+}
+.utel-icon-flechaAdelante:before {
+  content: "\e905";
+}
+.utel-icon-flechaAtras:before {
+  content: "\e906";
+}
+.utel-icon-candado-circulo:before {
+  content: "\e901";
+}
+.utel-icon-candado:before {
+  content: "\e902";
+}
+.utel-icon-corazon-o:before {
+  content: "\e903";
+}
+.utel-icon-corazon:before {
+  content: "\e904";
+}
+.utel-icon-like-o:before {
+  content: "\e908";
+}
+.utel-icon-like:before {
+  content: "\e909";
+}
+.utel-icon-medalla:before {
+  content: "\e90b";
+}
+.utel-icon-medalla2:before {
+  content: "\e90c";
+}
+.utel-icon-power:before {
+  content: "\e911";
+}
+.utel-icon-share:before {
+  content: "\e912";
+}
+.utel-icon-warning:before {
+  content: "\e918";
+}
+.utel-icon-trash-o:before {
+  content: "\e919";
+}
+.utel-icon-trash:before {
+  content: "\e91a";
+}
+.utel-icon-rankingUp:before {
+  content: "\e91b";
+}
+.utel-icon-rankingDown:before {
+  content: "\e91c";
+}
+.utel-icon-estrella:before {
+  content: "\e91d";
+}
+.utel-icon-engrane:before {
+  content: "\e91e";
+}
+.utel-icon-flechaUp:before {
+  content: "\e91f";
+}
+.utel-icon-flechaDown:before {
+  content: "\e920";
+}
+.utel-icon-expandir:before {
+  content: "\e921";
+}
+.utel-icon-shortcut:before {
+  content: "\e922";
+}
+.utel-icon-help:before {
+  content: "\e923";
+}
+.utel-icon-qr:before {
+  content: "\e924";
+}
+.utel-icon-playVideo:before {
+  content: "\e925";
+}
+.utel-icon-downloadVideo:before {
+  content: "\e926";
+}
+.utel-icon-playAudio:before {
+  content: "\e928";
+}
+.utel-icon-downloadAudio:before {
+  content: "\e927";
+}
+.utel-icon-playChat:before {
+  content: "\e929";
+}
+.utel-icon-downloadChat:before {
+  content: "\e92a";
+}
+.utel-icon-uMessenger:before {
+  content: "\e92b";
+}
+.utel-icon-uMessengerPlano:before {
+  content: "\e92c";
+}
+.utel-icon-book-back:before {
+  content: "\e92d";
+}
+.utel-icon-alarm-exclamation:before {
+  content: "\e92e";
+}
+.utel-icon-report-teacher:before {
+  content: "\e92f";
+}
+.utel-icon-teacher-class:before {
+  content: "\e930";
+}
+.utel-icon-user-class:before {
+  content: "\e931";
+}
+.utel-icon-users-class:before {
+  content: "\e932";
+}
+.utel-icon-book-exclamation:before {
+  content: "\e933";
+}
+.utel-icon-utel-x:before {
+  content: "\e934";
+}
+.utel-icon-reproducir-grabacion:before {
+  content: "\e937";
+}
+.utel-icon-descargar-grabacion:before {
+  content: "\e938";
+}
+.utel-icon-reproducir-audio:before {
+  content: "\e93d";
+}
+.utel-icon-descargar-audio:before {
+  content: "\e935";
+}
+.utel-icon-ver-ppt:before {
+  content: "\e939";
+}
+.utel-icon-descargar-ppt:before {
+  content: "\e93a";
+}
+.utel-icon-descargar-chat:before {
+  content: "\e936";
+}
